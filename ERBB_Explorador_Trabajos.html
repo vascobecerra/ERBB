@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENAP · Trabajos de Mantención Civil Mecánica — ERBB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2b5da8;
+    --violet:#7a4fa3;
+    --magenta:#c33d84;
+    --red:#e0435c;
+    --ink:#1c2433;
+    --ink-soft:#4b5567;
+    --paper:#ffffff;
+    --paper-tint:#f4f6fb;
+    --line:#e3e7f0;
+    --ring-shadow: 0 18px 45px -20px rgba(28,36,51,.35);
+    --r-sm:10px;
+    --r-md:16px;
+    --r-lg:26px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper-tint);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(122,79,163,.25);}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  /* ---------- background texture ---------- */
+  .bg-field{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(1100px 550px at 85% -10%, rgba(224,67,92,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(43,93,168,.10), transparent 60%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(244,246,251,.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1280px;margin:0 auto;
+    padding:16px 28px;
+    display:flex;align-items:center;gap:22px;
+  }
+  .brandmark{width:40px;height:40px;flex:none;}
+  .brand-word{font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--ink);}
+  .brand-sub{font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;margin-top:1px;}
+  .header-search{
+    margin-left:auto;display:flex;align-items:center;gap:10px;
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:999px;padding:9px 16px;min-width:260px;
+    box-shadow:0 1px 2px rgba(28,36,51,.03);
+  }
+  .header-search input{
+    border:none;outline:none;background:transparent;
+    font-family:'Inter';font-size:14px;width:100%;color:var(--ink);
+  }
+  .header-search svg{flex:none;opacity:.55;}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1280px;margin:0 auto;padding:46px 28px 8px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--violet);font-weight:600;margin-bottom:14px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--red));}
+  .hero h1{
+    font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 14px;
+    max-width:820px;font-weight:600;letter-spacing:-.01em;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--blue),var(--violet) 45%,var(--red) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{max-width:620px;color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin:0 0 8px;}
+  .hero .meta{
+    display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--ink-soft);
+  }
+  .hero .meta b{color:var(--ink);font-weight:600;}
+
+  /* ---------- ring navigator ---------- */
+  .ring-wrap{
+    max-width:1280px;margin:34px auto 0;padding:0 28px;
+    display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start;
+  }
+  @media (max-width:920px){ .ring-wrap{grid-template-columns:1fr;} }
+
+  .ring-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:26px 22px 22px;box-shadow:var(--ring-shadow);
+    position:sticky;top:100px;
+  }
+  @media (max-width:920px){ .ring-card{position:static;} }
+  .ring-card h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:0 0 18px;font-weight:600;}
+  .ring-svg-holder{position:relative;width:260px;height:260px;margin:0 auto 6px;}
+  .ring-svg-holder svg{width:100%;height:100%;}
+  .ring-node{cursor:pointer;transition:transform .25s ease;}
+  .ring-node circle.core{transition:r .2s ease, fill .2s ease;}
+  .ring-node:hover circle.core{r:9;}
+  .ring-node.active circle.core{r:10;stroke:#fff;stroke-width:2;}
+  .ring-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;pointer-events:none;
+  }
+  .ring-center .num{font-family:'Space Grotesk';font-size:34px;font-weight:700;color:var(--ink);line-height:1;}
+  .ring-center .lbl{font-size:11.5px;color:var(--ink-soft);max-width:150px;margin-top:6px;line-height:1.35;}
+
+  .section-list{margin-top:10px;display:flex;flex-direction:column;gap:2px;}
+  .section-list button{
+    all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;
+    padding:9px 10px;border-radius:10px;font-size:13.5px;color:var(--ink-soft);
+    transition:background .15s ease, color .15s ease;
+  }
+  .section-list button:hover{background:var(--paper-tint);color:var(--ink);}
+  .section-list button.active{background:var(--paper-tint);color:var(--ink);font-weight:600;}
+  .section-list .swatch{width:8px;height:8px;border-radius:50%;flex:none;}
+  .section-list .count{margin-left:auto;font-size:11px;color:#8b93a5;font-family:'JetBrains Mono';}
+
+  /* ---------- main content ---------- */
+  .content-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px;}
+  .content-head h2{font-size:22px;margin:0;font-weight:600;}
+  .content-head .tally{font-size:13px;color:var(--ink-soft);font-family:'JetBrains Mono';}
+  .content-desc{color:var(--ink-soft);font-size:14px;max-width:640px;margin:0 0 22px;line-height:1.55;}
+
+  .card-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px;
+    margin-bottom:60px;
+  }
+
+  /* ---------- view toggle ---------- */
+  .view-toggle{
+    display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;
+  }
+  .vt-btn{
+    all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;
+    font-size:12.5px;color:var(--ink-soft);padding:6px 12px;border-radius:7px;
+    transition:background .15s ease,color .15s ease;
+  }
+  .vt-btn:hover{color:var(--ink);}
+  .vt-btn.active{background:var(--ink);color:#fff;}
+
+  /* ---------- organigrama / tree ---------- */
+  .tree-view{margin-bottom:60px;}
+  .tree-section-hero{
+    background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:20px 24px;margin-bottom:22px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .tree-section-hero .num-badge{
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:17px;flex:none;
+  }
+  .tree-section-hero .tsh-title{font-size:16px;font-weight:600;font-family:'Space Grotesk';}
+  .tree-section-hero .tsh-sub{font-size:12.5px;opacity:.75;margin-top:2px;}
+
+  ul.orgtree, ul.tree-children{list-style:none;margin:0;padding-left:26px;}
+  ul.orgtree{padding-left:0;}
+  .orgtree > li{position:relative;}
+  ul.tree-children > li{position:relative;padding-left:22px;}
+  ul.tree-children > li::before{
+    content:'';position:absolute;left:0;top:22px;width:18px;height:2px;background:var(--line);
+  }
+  ul.tree-children > li::after{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line);
+  }
+  ul.tree-children > li:last-child::after{height:22px;}
+  .orgtree > li{padding-bottom:8px;}
+
+  .tree-node{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:9px 14px;margin:4px 0;cursor:pointer;font-size:13px;color:var(--ink);
+    transition:border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+    max-width:640px;
+  }
+  .tree-node:hover{border-color:var(--violet);box-shadow:0 6px 18px -10px rgba(28,36,51,.25);}
+  .tree-node.tree-group{font-weight:600;background:var(--paper-tint);}
+  .tree-node.tree-leaf{border-left:3px solid var(--accent,var(--blue));}
+  .tree-node.tree-leaf:active{transform:scale(.98);}
+  .tree-toggle{
+    display:inline-flex;transition:transform .2s ease;color:var(--ink-soft);font-size:11px;flex:none;
+  }
+  .tree-group.collapsed .tree-toggle{transform:rotate(-90deg);}
+  .tree-count{
+    font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink-soft);
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:1px 8px;
+  }
+  .tree-icon{display:inline-flex;color:var(--ink-soft);flex:none;}
+  .tree-node-title{line-height:1.3;}
+  .tree-children.collapsed{display:none;}
+  .tree-group-body.collapsed{display:none;}
+  .tree-group-body{margin-left:2px;}
+  .tree-context{
+    display:flex;gap:9px;align-items:flex-start;
+    background:linear-gradient(180deg,rgba(43,93,168,.06),transparent);
+    border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin:6px 0 10px 22px;max-width:600px;
+  }
+  .tree-context svg{flex:none;margin-top:2px;color:var(--blue);}
+  .tree-context p{margin:0;font-size:12.3px;line-height:1.6;color:var(--ink-soft);}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:18px 18px 16px;cursor:pointer;text-align:left;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(28,36,51,.28);border-color:transparent;}
+  .card .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .card .tag{
+    font-size:10.5px;font-family:'JetBrains Mono';letter-spacing:.03em;color:#fff;
+    padding:3px 8px;border-radius:6px;white-space:nowrap;
+  }
+  .card .icon-box{
+    width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:var(--paper-tint);flex:none;
+  }
+  .card .icon-box svg{width:18px;height:18px;}
+  .card h4{margin:0;font-size:15px;font-weight:600;line-height:1.3;font-family:'Inter';}
+  .card p{margin:0;font-size:12.8px;color:var(--ink-soft);line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .card .pago-chip{
+    margin-top:auto;font-size:11px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:6px;padding-top:8px;border-top:1px dashed var(--line);
+  }
+  .card .pago-chip svg{width:12px;height:12px;opacity:.6;}
+
+  .empty-state{
+    padding:60px 20px;text-align:center;color:var(--ink-soft);
+    border:1px dashed var(--line);border-radius:var(--r-md);background:var(--paper);
+  }
+
+  /* ---------- drawer ---------- */
+  .scrim{
+    position:fixed;inset:0;background:rgba(20,24,34,.42);backdrop-filter:blur(2px);
+    z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .scrim.open{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:min(560px,92vw);
+    background:var(--paper);z-index:61;box-shadow:-24px 0 60px -20px rgba(20,24,34,.35);
+    transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+    overflow-y:auto;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-hero{
+    padding:30px 30px 24px;color:#fff;position:relative;overflow:hidden;
+  }
+  .drawer-hero .close-btn{
+    position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.18);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;color:#fff;transition:background .15s;
+  }
+  .drawer-hero .close-btn:hover{background:rgba(255,255,255,.3);}
+  .drawer-hero .icon-big{
+    width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .drawer-hero .icon-big svg{width:28px;height:28px;}
+  .drawer-hero .breadcrumb{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:8px;font-weight:600;}
+  .drawer-hero h3{font-size:22px;margin:0;font-weight:600;line-height:1.25;max-width:440px;}
+
+  .drawer-body{padding:26px 30px 50px;}
+  .d-desc{font-size:14.5px;line-height:1.65;color:var(--ink-soft);margin:0 0 26px;}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;}
+  @media (max-width:480px){.split{grid-template-columns:1fr;}}
+  .col{border-radius:var(--r-md);padding:16px 16px 14px;border:1px solid var(--line);}
+  .col.contratista{background:linear-gradient(180deg,rgba(43,93,168,.06),transparent);}
+  .col.erbb{background:linear-gradient(180deg,rgba(224,67,92,.06),transparent);}
+  .col h5{
+    margin:0 0 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;
+    display:flex;align-items:center;gap:7px;
+  }
+  .col.contratista h5{color:var(--blue);}
+  .col.erbb h5{color:var(--red);}
+  .col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .col li{font-size:13px;line-height:1.45;color:var(--ink);display:flex;gap:8px;}
+  .col li::before{content:'';width:5px;height:5px;border-radius:50%;margin-top:6.5px;flex:none;}
+  .col.contratista li::before{background:var(--blue);}
+  .col.erbb li::before{background:var(--red);}
+
+  .pago-box{
+    background:var(--ink);color:#fff;border-radius:var(--r-md);padding:16px 18px;
+    display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;
+  }
+  .pago-box svg{flex:none;margin-top:2px;opacity:.9;}
+  .pago-box .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;opacity:.65;margin-bottom:4px;}
+  .pago-box .val{font-size:14px;line-height:1.5;font-weight:500;}
+
+  .visual-note{
+    border:1px dashed var(--line);border-radius:var(--r-md);padding:16px;
+    font-size:12.5px;color:#8b93a5;display:flex;gap:10px;align-items:flex-start;line-height:1.5;
+  }
+  .visual-note svg{flex:none;margin-top:1px;}
+
+  .interp-box{
+    background:linear-gradient(180deg,rgba(122,79,163,.07),transparent);
+    border:1px solid var(--line);border-radius:var(--r-md);
+    padding:16px 18px;margin-bottom:16px;
+  }
+  .interp-box h5{
+    margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;
+    color:var(--violet);display:flex;align-items:center;gap:7px;
+  }
+  .interp-box p{margin:0;font-size:13.3px;line-height:1.6;color:var(--ink);}
+
+  .group-box{
+    background:linear-gradient(180deg,rgba(43,93,168,.06),transparent);
+    border:1px solid var(--line);border-radius:var(--r-md);
+    padding:16px 18px;margin-bottom:18px;display:none;
+  }
+  .group-box h5{
+    margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;
+    color:var(--blue);display:flex;align-items:center;gap:7px;line-height:1.4;
+  }
+  .group-box p{margin:0;font-size:12.8px;line-height:1.6;color:var(--ink-soft);}
+  .group-steps{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .group-steps li{
+    font-size:12.6px;line-height:1.55;color:var(--ink-soft);
+    padding-left:16px;position:relative;
+  }
+  .group-steps li::before{
+    content:'';position:absolute;left:0;top:6.5px;width:6px;height:6px;border-radius:50%;background:var(--blue);
+  }
+  .group-steps b{color:var(--ink);font-weight:600;}
+  .group-interp{
+    font-size:12.6px;line-height:1.6;color:var(--ink);
+    background:rgba(122,79,163,.08);border-radius:8px;padding:10px 12px;
+    display:flex;gap:8px;align-items:flex-start;
+  }
+  .group-interp svg{flex:none;margin-top:2px;color:var(--violet);}
+
+  .related-box{margin-bottom:16px;}
+  .related-box h5{
+    margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;
+    color:var(--ink-soft);display:flex;align-items:center;gap:7px;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .rel-chip{
+    all:unset;cursor:pointer;font-size:12px;color:var(--ink);
+    background:var(--paper-tint);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;transition:background .15s ease,border-color .15s ease;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .rel-chip:hover{background:#fff;border-color:var(--violet);color:var(--violet);}
+  .rel-chip .rel-dot{width:6px;height:6px;border-radius:50%;flex:none;}
+
+  footer{max-width:1280px;margin:0 auto;padding:30px 28px 60px;color:#8b93a5;font-size:12.5px;border-top:1px solid var(--line);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-field"></div>
+
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5-1.3 2-3 2.5-3 1.1-3 2.5 1.3 2.5 3 2.5 3-1.1 3-2.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-4.5-4.5a2 2 0 0 0-2.8 0L3 21"/></symbol>
+
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h1"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h9a3 3 0 0 1 3 3v0a3 3 0 0 0 3 3h3"/><circle cx="3" cy="9" r="0"/><path d="M3 6v6M21 12v6"/></symbol>
+  <symbol id="i-valve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h6M16 12h6M8 12l4-4 4 4-4 4z"/><path d="M12 3v3M12 18v3"/></symbol>
+  <symbol id="i-weld" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l6-6M4 10l4 4 6-6-4-4z"/><path d="M14.5 6.5L18 3M17 9l4-4"/></symbol>
+  <symbol id="i-ndt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/><path d="M8 11h6M11 8v6"/></symbol>
+  <symbol id="i-civil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></symbol>
+  <symbol id="i-crane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l14-2v4M4 10h9M18 8v5M14 13l6 1M18 17l2-4"/><circle cx="6" cy="21" r="1.4"/></symbol>
+  <symbol id="i-furnace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V9c0-3 2.5-6 6-6s6 3 6 6v12"/><path d="M6 21h12M9 21v-6h6v6"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.6"/><path d="M12 12c0-3 1-6 4-6s3 3 1 5M12 12c-3 0-6-1-6-4s3-3 5-1M12 12c0 3-1 6-4 6s-3-3-1-5M12 12c3 0 6 1 6 4s-3 3-5 1"/></symbol>
+  <symbol id="i-exchanger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M6 8V5M10 8V5M14 8V5M18 8V5M6 16v3M10 16v3M14 16v3M18 16v3"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="20" rx="2"/><path d="M8 8h8M8 13h8M8 18h8"/></symbol>
+  <symbol id="i-catalyst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4-4 4v6h-2v-6L6 7z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-clean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l6-6 3 3-6 6H4z"/><path d="M13 9l4-4 3 3-4 4M15 3l2 2"/></symbol>
+  <symbol id="i-scaffold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18M20 3v18M4 8h16M4 16h16M4 3l16 18M20 3L4 21"/></symbol>
+  <symbol id="i-paint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-8.5 8.5a2 2 0 0 1-2.8 0l-4.2-4.2a2 2 0 0 1 0-2.8z"/><path d="M4 21c1-3 3-3 4-1"/></symbol>
+  <symbol id="i-hose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c4 0 4 4 8 4s4-4 8-4M3 17c4 0 4-4 8-4s4 4 8 4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-6 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-drum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M5 9h14M5 15h14"/></symbol>
+</defs>
+</svg>
+
+<header>
+  <div class="header-inner">
+    <svg class="brandmark" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2b5da8"/><stop offset="50%" stop-color="#7a4fa3"/><stop offset="100%" stop-color="#e0435c"/>
+        </linearGradient>
+      </defs>
+      <g id="hg-dots"></g>
+    </svg>
+    <div>
+      <div class="brand-word">ENAP · ERBB</div>
+      <div class="brand-sub">Explorador de trabajos — Mantención Civil Mecánica</div>
+    </div>
+    <div class="header-search">
+      <svg width="15" height="15"><use href="#i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="Buscar un trabajo… ej. “demister”, “torque”, “aislación”">
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span> Anexo 11.1 — Descripción de los trabajos</div>
+  <h1>Cada partida del contrato, <em>quién pone qué</em> y cómo se paga.</h1>
+  <p>Guía de referencia interactiva basada en el Anexo N°11.1 del servicio de Mantención Civil Mecánica de ENAP Refinería Bío Bío. Navega por sección, busca un trabajo puntual, y revisa en detalle el alcance del Contratista, el aporte de ERBB y el mecanismo de cobro.</p>
+  <div class="meta">
+    <span><b id="statTotal">0</b> partidas</span>
+    <span><b id="statSections">10</b> secciones</span>
+    <span><b>ERBB</b> · Refinería Bío Bío</span>
+  </div>
+</section>
+
+<div class="ring-wrap">
+  <aside class="ring-card">
+    <h3>Secciones del contrato</h3>
+    <div class="ring-svg-holder">
+      <svg viewBox="0 0 260 260" id="ringSvg"></svg>
+      <div class="ring-center">
+        <div class="num" id="ringNum">01</div>
+        <div class="lbl" id="ringLbl">Mantención Mecánica</div>
+      </div>
+    </div>
+    <div class="section-list" id="sectionList"></div>
+  </aside>
+
+  <main>
+    <div class="content-head">
+      <h2 id="contentTitle">Mantención Mecánica</h2>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="view-toggle" id="viewToggle">
+          <button class="vt-btn active" data-view="tree">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM4 20h6v-6H4M10 7h6M10 17h6M16 4h4v16h-4"/></svg>
+            Trabajos
+          </button>
+          <button class="vt-btn" data-view="cards">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Tarjetas
+          </button>
+        </div>
+        <span class="tally" id="contentTally">22 partidas</span>
+      </div>
+    </div>
+    <p class="content-desc" id="contentDesc"></p>
+    <div class="card-grid" id="cardGrid"></div>
+    <div class="tree-view" id="treeView" style="display:none"></div>
+  </main>
+</div>
+
+<footer>Contenido elaborado a partir del Anexo N°11.1 "Descripción de los Trabajos" — Servicio de Mantenimiento Civil Mecánico ENAP Refinería Bío Bío. Herramienta de referencia interna, no reemplaza al documento contractual oficial ni al Anexo 11.2 (FOE) para efectos de cobro.</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-hero" id="drawerHero">
+    <button class="close-btn" id="closeDrawer"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="icon-big" id="drawerIconBox"><svg width="26" height="26"><use id="drawerIconUse" href="#i-doc"/></svg></div>
+    <div class="breadcrumb" id="drawerBreadcrumb"></div>
+    <h3 id="drawerTitle"></h3>
+  </div>
+  <div class="drawer-body">
+    <p class="d-desc" id="drawerDesc"></p>
+    <div class="group-box" id="groupBox">
+      <h5><svg width="13" height="13"><use href="#i-doc"/></svg> <span id="groupLabel"></span></h5>
+      <div id="groupText"></div>
+    </div>
+    <div class="split">
+      <div class="col contratista">
+        <h5><svg width="13" height="13"><use href="#i-crane"/></svg> Aporta el Contratista</h5>
+        <ul id="drawerContractor"></ul>
+      </div>
+      <div class="col erbb">
+        <h5><svg width="13" height="13"><use href="#i-filter"/></svg> Aporta ERBB</h5>
+        <ul id="drawerErbb"></ul>
+      </div>
+    </div>
+    <div class="pago-box">
+      <svg width="20" height="20"><use href="#i-coin"/></svg>
+      <div><div class="lbl">Cómo se cobra</div><div class="val" id="drawerPago"></div></div>
+    </div>
+    <div class="interp-box" id="interpBox">
+      <h5><svg width="13" height="13"><use href="#i-ndt"/></svg> Interpretación práctica</h5>
+      <p id="interpText"></p>
+    </div>
+    <div class="related-box" id="relatedBox">
+      <h5><svg width="13" height="13"><use href="#i-doc"/></svg> Relacionado con</h5>
+      <div class="chip-row" id="relatedChips"></div>
+    </div>
+    <div class="visual-note">
+      <svg width="16" height="16"><use href="#i-photo"/></svg>
+      <span>Espacio reservado para foto o video de referencia de este trabajo — agrega la URL en <span class="mono">img</span>/<span class="mono">video</span> dentro del dataset para mostrarla aquí.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   PALETA por sección (para anillo, tags y drawer)
+========================================================= */
+const SECTIONS = [
+  {id:0, name:"Condiciones Generales", short:"Generalidades", color:"#5b6b8c"},
+  {id:1, name:"Mantención Mecánica", short:"Mecánica", color:"#2b5da8"},
+  {id:2, name:"Soldadura y Trabajo en Caliente", short:"Soldadura", color:"#4d5fb0"},
+  {id:3, name:"Trabajos Civiles", short:"Civil", color:"#7a4fa3"},
+  {id:4, name:"Arriendo de Maquinaria", short:"Maquinaria", color:"#9a4aa0"},
+  {id:5, name:"Hornos", short:"Hornos", color:"#b53f92"},
+  {id:6, name:"Aeroenfriadores", short:"Aeroenf.", color:"#c33d84"},
+  {id:7, name:"Intercambiadores", short:"Interc.", color:"#d13c72"},
+  {id:8, name:"Torres", short:"Torres", color:"#dc4064"},
+  {id:9, name:"Catalizadores, Sales y Otros", short:"Catalizadores", color:"#e0435c"},
+];
+
+/* =========================================================
+   DATASET DE PARTIDAS
+   c = aporta contratista | e = aporta ERBB | p = cómo se cobra
+========================================================= */
+const ITEMS = [
+// ---------------- 0. CONDICIONES GENERALES ----------------
+{id:"0-1", s:0, i:"doc", t:"I. Instalación de faena", d:"Habilitación de oficinas administrativas e infraestructura del contratista en el patio asignado por ERBB, al inicio del contrato.",
+ c:["Construcción/habilitación de oficinas","Infraestructura en Patio Contratista","Equipamiento administrativo"],
+ e:["Terreno / espacio asignado","Evaluación de ubicación cercana a plantas"],
+ p:"Pago único, al inicio del contrato."},
+{id:"0-2", s:0, i:"doc", t:"II. Costo fijo mensual", d:"Cargo mensual que cubre vehículos, administrador de contrato, jefe de calidad, prevención y personal auxiliar.",
+ c:["Vehículos de traslado de personal","Administrador de contrato, jefe de calidad y de prevención","Gastos de oficina y personal auxiliar"],
+ e:["Auditoría y validación de respaldos"],
+ p:"Pago mensual, por mes vencido. No aplica sobretiempo."},
+{id:"0-3", s:0, i:"doc", t:"III. Mantención preventiva TMSV", d:"Dotación exclusiva y permanente para mantención rutinaria de equipos e instalaciones del TMSV (Grupo N°2).",
+ c:["Dotación exclusiva y permanente","Ejecución del 100% del programa"],
+ e:["Definición del alcance de unidades del Grupo N°2"],
+ p:"Pago mensual; si no se cumple el 100% por responsabilidad del contratista, se paga proporcional a lo ejecutado."},
+
+// ---------------- 1. MANTENCIÓN MECÁNICA ----------------
+{id:"1-1", s:1, i:"valve", t:"1.1.1 Mantención trampas de vapor", d:"Desarme del cuadro, mantención y limpieza de filtro, armado, chequeo de operatividad y entrega de informe.",
+ c:["Desarme y armado del cuadro","Mantención y limpieza de la trampa","Chequeo con instrumento o banco de prueba","Informe con historial de fallas"],
+ e:["Identificación/tag de la trampa"],
+ p:"Por trampa intervenida. Bloqueo e identificación se pagan aparte."},
+{id:"1-2a", s:1, i:"hose", t:"1.2.1 Armado e instalación de líneas flexibles o mangueras", d:"Instalar una manguera de vapor, agua o contra incendio completa, de punta a punta.",
+ c:["Traslado, instalación, conexión y retiro","Limpieza y traslado a acopio"],
+ e:["Punto de suministro habilitado"],
+ p:"Por tramo completo del punto de suministro al destino; no se paga conexión parcial."},
+{id:"1-2b", s:1, i:"hose", t:"1.2.2 Conexión de líneas flexibles o mangueras", d:"Conectar/desconectar una manguera que ya está instalada en terreno, sin montarla desde cero.",
+ c:["Conexión/desconexión puntual"],
+ e:["—"],
+ p:"No se cobra conexión/desconexión parcial de tramos."},
+{id:"1-3a", s:1, i:"filter", t:"1.3 Limpieza de filtro de bomba (canoa)", d:"Apertura y retiro del filtro, lavado, inspección y normalizado.",
+ c:["Apertura, lavado e inspección","Normalización del filtro"],
+ e:["—"],
+ p:"Por diámetro; reparación/reemplazo de canastillo se paga aparte; no incluye independización."},
+{id:"1-3b", s:1, i:"filter", t:"1.3 Limpieza de filtro de proceso", d:"Limpieza interior del filtro y su elemento filtrante, con instalación de paletas.",
+ c:["Instalación de paletas (mín. 2 por filtro)","Cambio de empaquetaduras, torque controlado"],
+ e:["—"],
+ p:"Por diámetro nominal del flange principal."},
+{id:"1-4", s:1, i:"valve", t:"1.4 Bloquear/habilitar líneas con paletas", d:"Instalación y retiro de paletas para aislar circuitos de piping o equipos.",
+ c:["Paletas A-36 mín. ¼\"","Limpieza y lubricación de prisioneros","Empaquetaduras provisorias"],
+ e:["Prisioneros y empaquetaduras definitivas"],
+ p:"Por diámetro; 50% si solo se instala o solo se retira."},
+{id:"1-5", s:1, i:"pipe", t:"1.5 Retiro e instalación de tapones o tapa gorros", d:"Tapones o tapagorros roscados de 5/8\" a 2\" en terminales de líneas o válvulas.",
+ c:["Retiro e instalación del tapón"],
+ e:["—"],
+ p:"50% si solo se instala el tapón, sin retiro previo."},
+{id:"1-6a", s:1, i:"pipe", t:"1.6.1 Fabricación y montaje de circuitos de cañerías roscadas", d:"Fabricación e instalación en terreno de líneas roscadas, generalmente provisorias o tubing.",
+ c:["Prefabricación, montaje, soportes","Ensayos END aplicables"],
+ e:["—"],
+ p:"Por metro lineal; excedente sobre 20 ml al 50%. 50% si solo se fabrica sin montar."},
+{id:"1-6b", s:1, i:"pipe", t:"1.6.2 Desmontaje y desarme de circuitos roscados", d:"Retiro de líneas roscadas en desuso o provisorias que cumplieron su plazo.",
+ c:["Recuperación de fittings, descontaminación"],
+ e:["—"],
+ p:"Por metro lineal; excedente sobre 20 ml al 50%. Grúa aparte si se requiere."},
+{id:"1-6c", s:1, i:"valve", t:"1.6.3 Instalación o cambio de válvulas, trampas y fitting roscados", d:"Cambio o instalación puntual de un componente roscado (½\"–2\") en mal estado o por modificación.",
+ c:["Herramientas, mano de obra, fungibles"],
+ e:["—"],
+ p:"Por unidad, según diámetro. Desarme/montaje del circuito se paga aparte."},
+{id:"1-7", s:1, i:"pipe", t:"1.7 Piping PVC", d:"Fabricación, retiro y montaje de circuitos de PVC/CPVC, incluye accesorios y pruebas.",
+ c:["Fabricación, montaje, accesorios, soportes"],
+ e:["Fitting y cañería PVC/CPVC (norma ASTM D2145)"],
+ p:"Por metro lineal instalado; 50% si solo fabricación o solo montaje."},
+{id:"1-8", s:1, i:"pipe", t:"1.8 Cañerías de FRP", d:"Fabricación, retiro y montaje de circuitos de FRP, incluye accesorios y pruebas hidrostáticas.",
+ c:["Fabricación, montaje, accesorios, soportes"],
+ e:["Fitting y cañería FRP (norma ASTM D2996)"],
+ p:"Por metro lineal instalado; 50% si solo fabricación o solo montaje."},
+{id:"1-9", s:1, i:"pipe", t:"1.9 Desconectar y conectar línea enflanchada", d:"Soltar/apretar flanges, limpieza, empaquetadura definitiva y torque controlado.",
+ c:["Limpieza y lubricación de prisioneros","Torque manual o hidráulico"],
+ e:["Empaquetadura definitiva"],
+ p:"Por diámetro (150#–2500#); 50% si solo conexión o solo desconexión."},
+{id:"1-10", s:1, i:"valve", t:"1.10 Instalación o cambio de válvulas enflanchadas", d:"Desconexión/conexión, limpieza de caras, instalación de juntas y transporte de válvula.",
+ c:["Herramientas, camión pluma, transporte de válvula nueva/antigua"],
+ e:["Válvula nueva"],
+ p:"Por rango de diámetro de la válvula."},
+{id:"1-11", s:1, i:"tower", t:"1.11 Abrir y cerrar equipos", d:"Apertura de manholes en torres, tambores, acumuladores, reactores, etc., con torque controlado.",
+ c:["Soltar/apretar pernos, limpieza de flanges","Cierre con torque controlado"],
+ e:["Empaquetadura definitiva"],
+ p:"Escotillas: según número de pernos, indicado en FOE."},
+{id:"1-12", s:1, i:"ndt", t:"1.12 Verificación de torque controlado (reapriete)", d:"Reapriete en caliente de equipos o líneas con fuga, según método de vuelta de tuerca (ASME PCC1).",
+ c:["Equipo calibrado, cálculo de vuelta de tuerca","Informe técnico con torque final"],
+ e:["Validación del cálculo por inspección"],
+ p:"Solo cuando lo solicita inspección ERBB; no aplica si la fuga es por trabajo mal ejecutado del contratista."},
+{id:"1-13", s:1, i:"hose", t:"1.13 Steam tracer en cañerías de cobre", d:"Instalación o recambio de líneas de cobre hasta 1\", con conectores Parker y amarre galvanizado.",
+ c:["Personal, herramientas, alambre N°16"],
+ e:["—"],
+ p:"Por metro lineal (ml) de cobre instalado, incluye uniones Parker."},
+{id:"1-14a", s:1, i:"hose", t:"1.14.1 Cambio de uniones Parker", d:"Expansión de la unión, retiro e instalación del conector Parker del steam tracer.",
+ c:["Expansión, retiro/instalación del conector"],
+ e:["—"],
+ p:"No incluye retiro de aislaciones (se paga aparte)."},
+{id:"1-14b", s:1, i:"hose", t:"1.14.2 Conexión y desconexión de uniones Parker", d:"Solo conectar/desconectar la unión existente, sin cambiarla.",
+ c:["Conexión/desconexión sin fuga, apriete correcto"],
+ e:["—"],
+ p:"No incluye retiro de aislaciones (se paga aparte)."},
+{id:"1-15", s:1, i:"pipe", t:"1.15 Instalar abrazadera en cañerías", d:"Montaje de abrazadera con sistema de ajuste en base a neopreno para sellar fugas puntuales.",
+ c:["Limpieza del área, montaje y apriete","Registro fotográfico e isométrico"],
+ e:["—"],
+ p:"Por abrazadera y diámetro; la fabricación se paga por el ítem 2.6/2.7."},
+{id:"1-16a", s:1, i:"filter", t:"1.16.1 Retiro, limpieza e instalación de demister", d:"Desmontaje, traslado a lavado a alta presión, e instalación de vuelta en el equipo.",
+ c:["Herramientas, mano de obra, fungibles"],
+ e:["—"],
+ p:"A confirmar en FOE."},
+{id:"1-16b", s:1, i:"filter", t:"1.16.2 Reparación de demister", d:"Cambio de malla, incluyendo reparación del canastillo si está dañado.",
+ c:["Traslados, herramientas, mano de obra"],
+ e:["Malla de demister"],
+ p:"Por kg de malla reemplazada."},
+{id:"1-16c", s:1, i:"filter", t:"1.16.3 Fabricación de nuevos demisters", d:"Fabricación completa de estructura y fijación de malla con alambre.",
+ c:["Transporte de materiales, fungibles, mano de obra"],
+ e:["Malla de demister"],
+ p:"Por peso efectivo (kg) según diseño (estructura + malla)."},
+{id:"1-17", s:1, i:"drum", t:"1.17 Carga de tambores con aditivos a planta", d:"Montaje, conexión y desconexión de tambor de aditivos al sistema de dosificación.",
+ c:["Comprobación de estanqueidad","Retiro del tambor vacío a acopio temporal"],
+ e:["Aire en línea si aplica"],
+ p:"Incluido en costos generales del servicio de apoyo asociado."},
+{id:"1-18", s:1, i:"valve", t:"1.18 Retiro y montaje de válvulas de seguridad", d:"Bloqueo, traslado a taller ERBB para mantención, montaje y normalización de la PSV.",
+ c:["Bloqueo, flanges ciegos provisorios","Torque manual o hidráulico"],
+ e:["Mantención interna de la válvula (taller ERBB)"],
+ p:"Por diámetro de entrada; rescatista se paga por ítem 1.21.7; grúa aparte."},
+{id:"1-19", s:1, i:"tool", t:"1.19 Perforación con tapping machine", d:"Perforación en línea en servicio (hot tap), hasta 16\", con máquina manual o hidráulica.",
+ c:["Máquina calibrada y certificada","Personal certificado en su uso"],
+ e:["—"],
+ p:"Boquilla, válvula, aislación y calefacción se pagan por partidas aparte."},
+{id:"1-20", s:1, i:"ndt", t:"1.20 Prueba hidrostática de circuitos, equipos y calderas", d:"Prueba de presión hasta 3.000 psi, con dossier de calidad y curva de presión (calderas, ASME).",
+ c:["Bomba, mangueras, conexiones storch","Limpieza pre y post prueba"],
+ e:["—"],
+ p:"Por prueba de circuito o equipo realizada, independiente de la longitud."},
+{id:"1-21a", s:1, i:"crane", t:"1.21.1 Pareja de maestros mecánicos pipefitter", d:"MM/M1 + M2 con experiencia en mantención de plantas y lectura de isométricos.",
+ c:["Herramientas propias de la especialidad"], e:["—"], p:"Por hora-hombre (HH)."},
+{id:"1-21b", s:1, i:"crane", t:"1.21.2 Pareja de maestros civiles", d:"MM/M1 + M2 con conocimientos en carpintería, aislación térmica y andamios certificados.",
+ c:["Talegón de herramientas propias"], e:["—"], p:"Por hora-hombre (HH)."},
+{id:"1-21c", s:1, i:"crane", t:"1.21.3 Ayudante general", d:"Refuerzo para las parejas de maestros, a requerimiento de ERBB.",
+ c:["Disponibilidad según demanda"], e:["—"], p:"Por hora-hombre (HH)."},
+{id:"1-21d", s:1, i:"crane", t:"1.21.4 Jefe cuadrilla", d:"Capataz a cargo de la cuadrilla de apoyo, mecánica o civil.",
+ c:["Supervisión y coordinación de la cuadrilla"], e:["—"], p:"Por hora-hombre (HH)."},
+{id:"1-21e", s:1, i:"crane", t:"1.21.5 Soldador TIG acero carbono", d:"Calificación vigente en toda posición, equipos propios en taller y terreno.",
+ c:["Equipos y herramientas de soldadura"], e:["—"], p:"Por hora-hombre (HH)."},
+{id:"1-21f", s:1, i:"crane", t:"1.21.6 Soldador TIG alloy", d:"Calificación vigente en toda posición para soldaduras en aleaciones especiales.",
+ c:["Equipos y herramientas de soldadura"], e:["—"], p:"Por hora-hombre (HH)."},
+{id:"1-21g", s:1, i:"crane", t:"1.21.7 Rescatista", d:"Personal con mínimo 4 años de experiencia en rescate desde espacios confinados.",
+ c:["Cuerdas, trípode, mosquetones, arnés"], e:["Coordinación con Brigada de Emergencia ERBB"],
+ p:"Solo se paga por los días efectivamente requeridos, no de forma permanente."},
+{id:"1-22a", s:1, i:"pipe", t:"1.22.1 Cambiar probeta de corrosión", d:"Portaprobetas roscados NPT en circuitos de tope de fraccionamiento y FCC.",
+ c:["Insumos, personal, transporte, END"], e:["—"], p:"Cambio cada ~30 días aproximadamente."},
+{id:"1-22b", s:1, i:"pipe", t:"1.22.2 Cambio de termocuplas", d:"Corte de soldadura existente, soldadura TIG del porta-termocupla nuevo, END y aislación.",
+ c:["Soldadura TIG, argón, END, aislación"], e:["Conexión eléctrica/instrumental"],
+ p:"Tratamientos térmicos, si se requieren, se pagan aparte."},
+{id:"1-22c", s:1, i:"tool", t:"1.22.3 Regulación Spring Hanger", d:"Ajustar la posición COLD del resorte y dejar registro de la intervención.",
+ c:["Ajuste del tensor, registro escrito/digital"], e:["—"], p:"A confirmar en FOE."},
+{id:"1-22d", s:1, i:"tool", t:"1.22.4 Mantención Spring Hanger", d:"Retiro, limpieza de resortes, pintura de marcas HOT/COLD y registro por unidad.",
+ c:["Soportes provisorios, pintura, registro"], e:["—"], p:"A confirmar en FOE."},
+
+// ---------------- 2. SOLDADURA Y TRABAJO EN CALIENTE ----------------
+{id:"2-1a", s:2, i:"weld", t:"2.1.1 Fabricación y montaje de cañerías nuevas (soldadas)", d:"Fabricación en taller, instalación en terreno, END y normalización de circuitos soldados.",
+ c:["Fabricación, traslados, soportes, END"], e:["Materiales: válvulas, piping, fitting"],
+ p:"Por material y diámetro; 50% si solo fabricación. Diámetros mayores requieren APU. No incluye prueba hidrostática."},
+{id:"2-1b", s:2, i:"weld", t:"2.1.2 Desmontaje y desarme de circuitos de piping (soldado)", d:"Retiro de circuitos soldados fuera de uso: corte en frío, desenflanchado, disposición final.",
+ c:["Corte en frío, esmeril angular o plasma"], e:["—"], p:"Por diámetro; grúa aparte si se requiere."},
+{id:"2-2", s:2, i:"ndt", t:"2.2 RX y gammagrafías", d:"Ensayo radiográfico de uniones soldadas, con informe e identificación numerada.",
+ c:["Equipos y personal calificado","Marcado y numeración de uniones"],
+ e:["Auditoría del proceso y placas"],
+ p:"RX de rutina incluida en precio de fabricación; RX adicional solicitada por ERBB se paga aparte."},
+{id:"2-3", s:2, i:"ndt", t:"2.3 PAUT uniones soldadas", d:"Ensayo de ultrasonido phased array en uniones soldadas, con operador nivel 2 mínimo.",
+ c:["Equipos de ultrasonido","Personal certificado nivel 2"],
+ e:["Auditoría del proceso"],
+ p:"Por diámetro de cañería, según FOE."},
+{id:"2-4", s:2, i:"weld", t:"2.4 Uniones soldadas", d:"Ejecución de la unión soldada en taller o terreno, con preparación de biseles y control de calidad.",
+ c:["Mano de obra, material de aporte","Documentación de END y procedimientos"],
+ e:["—"],
+ p:"Por tipo de unión, material y diámetro; alloy incluye tratamiento térmico y RX en el mismo precio."},
+{id:"2-5", s:2, i:"weld", t:"2.5 Recapes con soldadura", d:"Relleno de soldadura sobre zona desgastada, interior o exterior de equipos.",
+ c:["Preparación de superficie, material de aporte","END según normas aplicables"],
+ e:["—"],
+ p:"Por pulgadas cuadradas (in²) de recape realmente aplicado."},
+{id:"2-6", s:2, i:"pipe", t:"2.6 Fabricación-montaje de camisa soldada", d:"Instalación de refuerzo soldado que cubre parcial o totalmente un tramo de cañería.",
+ c:["Preparación de medias cañas y biseles","Calificación de soldadores (API/ASME/AWS)"],
+ e:["Material desde bodega"],
+ p:"Grúa se paga aparte si se requiere."},
+{id:"2-7", s:2, i:"pipe", t:"2.7 Fabricar abrazaderas apernadas", d:"Fabricación (no instalación) de abrazadera apernada para sellar cañería.",
+ c:["END, sello de caucho o neopreno"],
+ e:["Material estructural (piping) y prisioneros"],
+ p:"Por abrazadera fabricada, según diámetro. Instalación va por ítem 1.15."},
+{id:"2-8", s:2, i:"tool", t:"2.8 Dimensionado de planchas con oxicorte o plasma", d:"Corte y dimensionado de planchas de acero carbono o inoxidable, a solicitud de ERBB.",
+ c:["Herramientas, equipos, mano de obra"],
+ e:["—"],
+ p:"Por intervalo de espesor (mm) y metros lineales de corte."},
+{id:"2-9", s:2, i:"weld", t:"2.9 Parches o refuerzos metálicos para equipos", d:"Instalación de refuerzos soldados sobre equipos de proceso.",
+ c:["Cilindrado, emplantillado, soldadura, END"],
+ e:["Plancha"],
+ p:"Por m², según tipo de material y espesor."},
+{id:"2-10", s:2, i:"weld", t:"2.10 Parches o refuerzos FRP para equipos", d:"Instalación de refuerzos en FRP sobre equipos de proceso.",
+ c:["Fungibles, mano de obra, END"],
+ e:["—"],
+ p:"Por m², según cantidad de mantas usadas."},
+{id:"2-11", s:2, i:"weld", t:"2.11 Reemplazo de plancha (inserto)", d:"Cambio completo de una sección de plancha dañada en equipos estáticos.",
+ c:["Cilindrado, emplantillado, soldadura","Dossier de calidad"],
+ e:["—"],
+ p:"Por m² y espesor de plancha."},
+{id:"2-12a", s:2, i:"weld", t:"2.12.1 Lining", d:"Revestimiento interior con plancha delgada (3-4 mm) en equipos, cañerías o fitting.",
+ c:["Insumos, personal, END"], e:["Plancha de lining"], p:"A confirmar en FOE."},
+{id:"2-12b", s:2, i:"weld", t:"2.12.2 Overlay", d:"Aplicación de sucesivos cordones de soldadura (mín. 3 capas) para reforzar una superficie.",
+ c:["Personal calificado, procedimientos, END"], e:["—"], p:"A confirmar en FOE."},
+{id:"2-13", s:2, i:"filter", t:"2.13 Confección y reparación de filtros", d:"Fabricación de filtros tipo canastillo, mangas o cónicos en inoxidable o acero carbono.",
+ c:["Barras, mallas y fungibles del filtro"],
+ e:["—"],
+ p:"Por tipo de material y diámetro de cañería."},
+{id:"2-14", s:2, i:"exchanger", t:"2.14 Reparación sample cooler", d:"Reparación/montaje/desmontaje del serpentín de un enfriador de muestra de laboratorio.",
+ c:["Traslado a taller, uniones, pruebas y END"],
+ e:["Cañería para fabricación de serpentín"],
+ p:"50% si no se fabrica un serpentín nuevo."},
+{id:"2-15", s:2, i:"furnace", t:"2.15 Tratamientos térmicos uniones de acero", d:"Alivio de tensiones o deshidrogenado en uniones soldadas de acero carbono/inoxidable.",
+ c:["Calefactores, termocuplas, registros T° vs tiempo","Ensayos de dureza y RX previo"],
+ e:["—"],
+ p:"Por intervalo de diámetro."},
+{id:"2-16", s:2, i:"furnace", t:"2.16 Calentamiento exterior de piping", d:"Sistema eléctrico de calentamiento exterior para descongelar producto en la línea (½\"–12\").",
+ c:["Calefactores, termocuplas, tablero eléctrico"],
+ e:["—"],
+ p:"Rango de diámetros ½\" a 12\"."},
+{id:"2-17", s:2, i:"furnace", t:"2.17 Calentamiento exterior de equipos", d:"Igual que 2.16 pero aplicado a equipos completos bloqueados por congelamiento.",
+ c:["Calefactores, termocuplas, andamios"],
+ e:["—"],
+ p:"A confirmar en FOE (no especifica unidad explícita)."},
+{id:"2-18", s:2, i:"civil", t:"2.18 Fabricación, montaje y desmontaje de estructura", d:"Escalas, pasarelas, perfiles, soportes y plataformas de equipos.",
+ c:["Materiales, pintura anticorrosiva (38 micras mín.)","Estiba, transporte y montaje"],
+ e:["Material, si ERBB lo suministra (se paga solo mano de obra vía APU)"],
+ p:"Por peso real pesado en romana ERBB, con boleta de pesaje."},
+{id:"2-19a", s:2, i:"doc", t:"2.19.1 Informe de levantamiento dimensional y de forma", d:"Chequeo dimensional de un equipo a instalar respecto a plano, contrastado con el equipo antiguo.",
+ c:["Chequeo dimensional, informe concluyente"], e:["—"], p:"A confirmar en FOE."},
+{id:"2-19b", s:2, i:"doc", t:"2.19.2 Apoyo topográfico de levantamiento dimensional", d:"Apoyo con equipo topográfico para complementar el levantamiento dimensional.",
+ c:["Equipo topográfico y operador"], e:["—"], p:"A confirmar en FOE."},
+
+// ---------------- 3. TRABAJOS CIVILES ----------------
+{id:"3-1a", s:3, i:"civil", t:"3.1.1.1 Retiro de aislación térmica", d:"Retiro de aislación en líneas, válvulas, equipos, tanques y hornos (interior/exterior).",
+ c:["Retiro cuidadoso, manejo de material no reutilizable"], e:["—"], p:"Ver unidad en 3.1.1 general (ml o m²)."},
+{id:"3-1b", s:3, i:"civil", t:"3.1.1.2.1 Instalación silicato de calcio", d:"Instalación de aislación de silicato de calcio y chapa de aluminio (0,5–1 mm).",
+ c:["Preparación de chapa, sello de silicona"], e:["Material aislante"], p:"Piping: por ml. Equipos: por m²."},
+{id:"3-1c", s:3, i:"civil", t:"3.1.1.2.2 Instalación manta de lana mineral o cerámica", d:"Aislación de 4\" de espesor en líneas, equipos y tanques, con chapa de aluminio.",
+ c:["Instalación, sellante chilastik/foil"], e:["Material aislante"], p:"Piping: por ml. Equipos: por m²."},
+{id:"3-2a", s:3, i:"civil", t:"3.1.2.1.1 Concreto refractario o aislante", d:"Instalación por vaciado o proyectado (gunning) en interior/exterior de equipos.",
+ c:["Moldajes, limpieza de manto, aplicación"], e:["—"], p:"Por m³ instalado."},
+{id:"3-2b", s:3, i:"civil", t:"3.1.2.1.2 Mampostería de ladrillo refractario", d:"Confección de mampostería de pared, piso y techo con ladrillos estándar y radiales.",
+ c:["Ladrillos, mortero refractario, cortes"], e:["—"], p:"Recubrimiento se paga con el ítem de concreto refractario."},
+{id:"3-2c", s:3, i:"civil", t:"3.1.2.1.3 Concreto refractario plástico", d:"Concreto refractario aplicado directo al metal, sin moldajes, manual o con martillo neumático.",
+ c:["Limpieza de manto, aplicación manual"], e:["—"], p:"Por m³ instalado."},
+{id:"3-2d", s:3, i:"civil", t:"3.1.2.1.4 Cambio de ladrillos de quemadores y difusores", d:"Cambio parcial/total de ladrillos de mufla (6 por quemador horno, 34 en caldera) y difusores.",
+ c:["Instalación, ajuste, calafateo con manta cerámica"], e:["—"], p:"Por tipo de quemador (horno o caldera)."},
+{id:"3-2e", s:3, i:"civil", t:"3.1.2.1.5.1 Fireproofing: instalación de malla desplegada", d:"Base de malla metálica previa a la aplicación del mortero ignífugo.",
+ c:["Materiales certificados, personal calificado"], e:["—"], p:"A confirmar en FOE (probable m²)."},
+{id:"3-2f", s:3, i:"civil", t:"3.1.2.1.5.2 Fireproofing: instalación de mortero ignífugo", d:"Aplicación del mortero ignífugo sobre la malla desplegada.",
+ c:["Material fireproofing completo, limpieza diaria"], e:["—"], p:"Daños por mala protección de equipos cercanos: cargo del contratista."},
+{id:"3-2g", s:3, i:"civil", t:"3.1.2.1.6 Instalación de clips, arpones o gaviotas", d:"Elementos de sujeción soldados en interior de equipos para el refractario o aislación.",
+ c:["Limpieza, trazado en cuadrícula 9\"x9\", soldadura inox"], e:["—"], p:"Por metro cuadrado (m²)."},
+{id:"3-2h", s:3, i:"civil", t:"3.1.2.1.7 Retiro e instalación de planchas de zinc", d:"Cambio de planchas de zincalum, cubierta exterior de la aislación en calderas y tanques.",
+ c:["Planchas estándar 3 m / 0,5 mm"], e:["—"], p:"50% si solo instalación o solo retiro."},
+{id:"3-3a", s:3, i:"civil", t:"3.1.2.2.1 Demolición de hormigón, pavimento y asfalto", d:"Demolición de pavimentos, pilares, murallas, losas y fundaciones de hormigón/asfalto.",
+ c:["Martillo neumático/eléctrico, disposición de escombros"], e:["—"], p:"Cubicación nominal/teórica según geometría."},
+{id:"3-3b", s:3, i:"civil", t:"3.1.2.2.2 Demolición fireproofing", d:"Retiro del recubrimiento ignífugo existente, con confinamiento del área.",
+ c:["Martillo, esmeril angular, carpa de confinamiento"], e:["—"], p:"Cubicación nominal/teórica."},
+{id:"3-3c", s:3, i:"civil", t:"3.1.2.2.3 Demolición de concreto refractario o aislante", d:"Demolición en interior de equipos, ductos o cajas de quemadores.",
+ c:["Cuidado de no dañar el manto metálico"], e:["—"], p:"Por m³ de volumen teórico."},
+{id:"3-4", s:3, i:"civil", t:"3.1.2.3 Perforaciones tipo testiguera (1¼\")", d:"Perforaciones para muestras/ensayos en hormigón o refractario, y para pastelones de puentes.",
+ c:["Equipamiento de perforación testiguera"], e:["—"], p:"Solo el valor del trabajo de perforación."},
+{id:"3-5", s:3, i:"civil", t:"3.2.1 Excavaciones y relleno en general", d:"Excavación manual o con maquinaria en instalaciones ERBB, incluyendo servidumbres.",
+ c:["Entibaciones, agotamiento de napa"], e:["—"], p:"Dos modalidades en FOE: manual y con maquinaria."},
+{id:"3-6", s:3, i:"civil", t:"3.2.2 Relleno con base estabilizada o natural", d:"Mejoramiento de suelo y rellenos estructurales con material compactado.",
+ c:["Compactadora, ensayos de densidad"], e:["—"], p:"Volumen geométrico teórico, sin esponjamiento."},
+{id:"3-7a", s:3, i:"civil", t:"3.2.3.1 Instalación de pernos de anclaje", d:"Suministro e instalación de pernos de anclaje según estándar ENAP.",
+ c:["Herramientas, materiales fungibles"], e:["—"], p:"Por kilogramo real de pernos instalados."},
+{id:"3-7b", s:3, i:"civil", t:"3.2.3.2 Mortero autonivelante (grouting)", d:"Relleno con grouting bajo equipos, con preparación de superficie y curado.",
+ c:["Moldajes, curado, limpieza del área"], e:["—"], p:"A confirmar en FOE."},
+{id:"3-7c", s:3, i:"civil", t:"3.2.3.3 Pavimento de hormigón en masa", d:"Pavimentos en calles, patios e interior de plantas, con hormigón certificado sobre H-20.",
+ c:["Vibrador, moldes, elastómero de sellado"], e:["—"], p:"Por m³, según diversidad de espesores."},
+{id:"3-8a", s:3, i:"civil", t:"3.3.1 Picado de juntas", d:"Retiro del sello viejo entre tapas de trench y cámaras de aguas con aceite.",
+ c:["Picado manual, disposición en tambores"], e:["—"], p:"Puede requerir medición atmosférica permanente."},
+{id:"3-8b", s:3, i:"civil", t:"3.3.2 Sellado de juntas", d:"Sellado con polietileno expandido y emulsión asfáltica entre elementos de hormigón.",
+ c:["Materiales asfálticos, mano de obra"], e:["—"], p:"Por metro lineal (ml) de junta instalada."},
+{id:"3-9", s:3, i:"catalyst", t:"3.4.1 Harneo de catalizadores, alúmina, arcilla y arena filtrante", d:"Separación de materiales granulares mediante harneo manual o mecánico.",
+ c:["Harneros, tambores de 200 L, EPP especial (Tyvek)"], e:["Lugar de harneo"], p:"A confirmar en FOE."},
+{id:"3-10a", s:3, i:"clean", t:"3.5.1 Limpieza interior de equipos", d:"Lavado, raspado manual, limpieza de internos y cordones de soldadura.",
+ c:["Observadores en manhole, EPP, medición de pH"], e:["—"], p:"Por m² intervenido, independiente del grado de suciedad."},
+{id:"3-10b", s:3, i:"clean", t:"3.5.2 Limpieza de equipos desde el exterior", d:"Lavado exterior en equipos donde no se puede ingresar, con foil de confinamiento.",
+ c:["Válvula mezcladora tipo Venturi"], e:["—"], p:"A confirmar en FOE."},
+{id:"3-10c", s:3, i:"clean", t:"3.5.3 Limpieza con HoseStation", d:"Limpieza solo con agua, sin detergentes, usando HoseStation o mangueras de red contraincendios.",
+ c:["Personal, EPP"], e:["—"], p:"A confirmar en FOE."},
+{id:"3-10d", s:3, i:"clean", t:"3.5.4 Limpieza mecánica", d:"Remoción de óxido, laminillas, grasas y pintura suelta con herramientas neumáticas.",
+ c:["Herramientas neumáticas"], e:["—"], p:"50% del valor si se hace con métodos manuales."},
+{id:"3-10e", s:3, i:"clean", t:"3.5.5 Limpieza de piso y equipos contaminados con hidrocarburos", d:"Limpieza en áreas de operación con detergente compatible con el medio ambiente.",
+ c:["Detergentes, elementos necesarios"], e:["—"], p:"A confirmar en FOE."},
+{id:"3-10f", s:3, i:"clean", t:"3.5.6 Limpieza de tierra contaminada con hidrocarburos", d:"Retiro de producto y tierra impregnada, relleno con arena/arcilla nueva.",
+ c:["Arena/arcilla nueva, compactado manual"], e:["—"], p:"Traslado del material a AMRS en tambores sobre pallets."},
+{id:"3-10g", s:3, i:"clean", t:"3.5.7 Perfilado de líneas", d:"Retiro manual de tierra acumulada bajo circuitos de piping en patios de cañerías.",
+ c:["Palas, rastrillos, carretillas"], e:["—"], p:"Por circuito (máx. 6 líneas contiguas), no por línea individual."},
+{id:"3-10h", s:3, i:"clean", t:"3.5.8 Lavado especial con solución carbonatada", d:"Lavado interior/exterior de haz tubular con solución de carbonato de sodio (pH 11-12).",
+ c:["Estanque de mezcla, bomba y flexibles"], e:["—"], p:"A confirmar en FOE."},
+{id:"3-10i", s:3, i:"clean", t:"3.5.9 Retiro y limpieza de boquillas rociadoras", d:"Retiro, limpieza y prueba de funcionamiento pasando agua por su interior.",
+ c:["Armado de distribuidores para prueba externa"], e:["—"], p:"A confirmar en FOE."},
+{id:"3-11a", s:3, i:"scaffold", t:"3.6.1 Instalación y desarme de andamios", d:"Armado y desarmado de andamios modulares certificados en cualquier instalación ERBB.",
+ c:["Material modular certificado","Tarjetas de identificación de uso"],
+ e:["Aprobación de inspección ERBB"],
+ p:"Por volumen (m³) = superficie de trabajo × altura. Permanencia máx. 30 días."},
+{id:"3-11b", s:3, i:"scaffold", t:"3.6.2 Plataforma de trabajo seguro hogar cogeneradora", d:"Carpa protectora y estructura metálica con andamios para trabajar bajo cenizas del hogar.",
+ c:["Carpa protectora, estructura con andamios"], e:["Validación según P-MAN-DEE-002"], p:"A confirmar en FOE."},
+{id:"3-12a", s:3, i:"paint", t:"3.7.1 Granallado", d:"Granallar a casi metal blanco según SSPC-SP-10-63T, en instalaciones ERBB o taller externo.",
+ c:["Equipos de granallado"], e:["—"], p:"Piezas transportables: obligatorio hacerlo fuera de la refinería."},
+{id:"3-12b", s:3, i:"paint", t:"3.7.2 Aplicación de anticorrosivo", d:"Anticorrosivo de caucho clorado inmediatamente después de la limpieza de superficie.",
+ c:["Pintura, espesor mínimo 4 mils"], e:["—"], p:"Por m²."},
+{id:"3-12c", s:3, i:"paint", t:"3.7.3 Esmalte aluminio comaroma", d:"Esmalte de terminación aplicado mínimo 25 h después del anticorrosivo.",
+ c:["Pintura, espesor mínimo 4 mils"], e:["—"], p:"Por m²; planilla de espesores auditable."},
+{id:"3-12d", s:3, i:"paint", t:"3.7.4 Esmalte aluminio silicona", d:"Alternativa de esmalte de terminación, mismas condiciones de espesor y tiempo de espera.",
+ c:["Pintura, espesor mínimo 4 mils"], e:["—"], p:"Por m²; planilla de espesores auditable."},
+{id:"3-12e", s:3, i:"paint", t:"3.7.5 Esmalte caucho clorado", d:"Alternativa de esmalte de terminación, mismas condiciones de espesor y tiempo de espera.",
+ c:["Pintura, espesor mínimo 4 mils"], e:["—"], p:"Por m²; planilla de espesores auditable."},
+{id:"3-13", s:3, i:"pipe", t:"3.8 Recubrimiento con cintas tipo Trantex", d:"Cinta anticorrosiva para proteger cañerías, principalmente enterradas.",
+ c:["Mano de obra, herramientas y materiales de cinta"],
+ e:["—"],
+ p:"No incluye preparación superficial (se paga aparte)."},
+
+// ---------------- 4. ARRIENDO DE MAQUINARIA ----------------
+{id:"4-1", s:4, i:"crane", t:"4. Arriendo de maquinaria", d:"Grúas, camiones especiales, retroexcavadora, compresores y manlift, a solicitud de ERBB.",
+ c:["Mantención, combustible, operador y accesorios"],
+ e:["Solicitud y visación de horas"],
+ p:"Por hora máquina (HM) de trabajo efectivo; no incluye traslados ni tiempos muertos. Camión pluma permanente prorrateado en otros ítems."},
+
+// ---------------- 5. HORNOS ----------------
+{id:"5-1", s:5, i:"furnace", t:"5.1 Bajar-subir guillotina ductos horno", d:"Operar guillotinas de ductos de gases para independizar un horno.",
+ c:["Reemplazo de pernos y empaquetaduras de sello"], e:["—"], p:"Incluido en un solo ítem (subir+bajar)."},
+{id:"5-2", s:5, i:"furnace", t:"5.2 Cambiar boquilla quemador FG-FO-piloto", d:"Reemplazo e instalación de boquillas del quemador según plano.",
+ c:["Instalación según plano"], e:["Boquillas nuevas"], p:"Por unidad cambiada (a confirmar en FOE)."},
+{id:"5-3", s:5, i:"furnace", t:"5.3 Cambiar flexible quemador FG-FO-piloto", d:"Reemplazo de flexibles terminales de la línea de combustible al quemador.",
+ c:["Instalación según estándar"], e:["Flexibles nuevos"], p:"Por unidad cambiada (a confirmar en FOE)."},
+{id:"5-4", s:5, i:"furnace", t:"5.4 Cambiar spud quemador FG-FO-piloto", d:"Fabricación e instalación del spud (niple ½\"–¾\") del quemador.",
+ c:["Fabricación según plano"], e:["Material del spud"], p:"Por unidad cambiada (a confirmar en FOE)."},
+{id:"5-5", s:5, i:"furnace", t:"5.5 Cambio de niples hogar y/o precalentador", d:"Cambio de niples en la zona de hogar o precalentador del horno.",
+ c:["Corte, biseles, soldadura, END"], e:["—"], p:"Materiales grupo P1/P5/P9/P11/P22/P45."},
+{id:"5-6", s:5, i:"furnace", t:"5.6 Cambio de tubo hogar y/o precalentador", d:"Cambio de tubo en la zona de hogar o precalentador del horno.",
+ c:["Corte, retiro, soldadura, END, tratamientos térmicos"], e:["—"], p:"RX previo si hay tratamiento térmico en alloy."},
+{id:"5-7", s:5, i:"furnace", t:"5.7 Cambio de codo en coils", d:"Cambio de codos del serpentín, en zona de radiación o convección.",
+ c:["Corte, biseles, soldadura, END"], e:["—"], p:"Según procedimiento aprobado por inspección ERBB."},
+{id:"5-8", s:5, i:"furnace", t:"5.8 Cambio de niples en coils", d:"Cambio de niples del serpentín del horno.",
+ c:["Corte, biseles, soldadura, END"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-9", s:5, i:"furnace", t:"5.9 Cambio de tubos en coils", d:"Cambio de tubos del serpentín del horno.",
+ c:["Corte, biseles, soldadura, END, tratamientos térmicos"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-10", s:5, i:"furnace", t:"5.10 Cambio de horquillas/bastones en coils", d:"Cambio de horquillas o bastones del serpentín del horno.",
+ c:["Corte, biseles, soldadura, END"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-11", s:5, i:"furnace", t:"5.11 Cambio de guías en coils", d:"Igual al resto de cambios de coils, pero en diámetros de 1½\" o 2\".",
+ c:["Corte, biseles, soldadura, END"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-12", s:5, i:"tool", t:"5.12 Retiro e instalación de soplador de hollín", d:"Retiro, instalación y traslado del soplador de hollín hacia/desde taller mecánico.",
+ c:["Traslados y montaje"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-13", s:5, i:"furnace", t:"5.13 Fabricación de damper horno", d:"Fabricación de la lenteja y/o eje del damper del horno.",
+ c:["Fabricación de la pieza"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-14", s:5, i:"valve", t:"5.14 Independizar horno", d:"Instalación de paletas para aislar el horno completo (combustible, vapor, coils).",
+ c:["Instalación de todas las paletas necesarias"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-15", s:5, i:"clean", t:"5.15 Limpiar tubos zona convección y cross over", d:"Retiro de tapas, limpieza con aire de servicio y medios mecánicos de los tubos de convección.",
+ c:["Boquillas de limpieza, protección de muros"], e:["Red de aire de servicio"], p:"A confirmar en FOE."},
+{id:"5-16", s:5, i:"furnace", t:"5.16 Mantención ducto gas: abrir/cerrar escotillas", d:"Abrir y cerrar puertas y escotillas de los ductos de gases, con limpieza interior.",
+ c:["Limpieza interior, instalación de tablones"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-17", s:5, i:"furnace", t:"5.17 Mantención ducto gas: cambio de cestos", d:"Torchado y retiro de cestos (pinches), en sentido opuesto para mantener el balance del ventilador.",
+ c:["Corte con soplete, retiro de cestos"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-18", s:5, i:"clean", t:"5.18 Limpieza manual tubos de radiación", d:"Limpieza mecánica de tubos de la zona de radiación del horno.",
+ c:["Herramientas de limpieza mecánica"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-19", s:5, i:"furnace", t:"5.19 Mantención de damper de horno", d:"Regulación de la lenteja, inspección de accionamiento; incluye cambio completo si se requiere.",
+ c:["Regulación, retiro y montaje si aplica"], e:["—"], p:"Mismo ítem cubre regulación y reemplazo."},
+{id:"5-20", s:5, i:"furnace", t:"5.20 Mantención de quemadores y pilotos", d:"Bloqueo, retiro de semi-anillos y boquillas, limpieza/cambio de spuds, normalización y registro.",
+ c:["Tapas provisorias, mano de obra completa","Base de datos de tendencia de parámetros"], e:["—"],
+ p:"Cubre la totalidad de trabajos de mantención de pilotos y quemadores."},
+{id:"5-21", s:5, i:"ndt", t:"5.21 Prueba hidrostática de tubos (coils)", d:"Prueba de presión de coils con mangueras/manómetros, mínimo 1 hora estable.",
+ c:["Instalación/retiro de paletas, reparaciones si aplica"], e:["—"],
+ p:"Filtración por soldadura de cambio propio: reparación a cargo del contratista."},
+{id:"5-22", s:5, i:"furnace", t:"5.22 Reparación puerta de explosión", d:"Reparación de la superficie metálica de la puerta de alivio del horno en taller.",
+ c:["Traslado a taller, corte, bisel y soldadura de parches"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-23", s:5, i:"furnace", t:"5.23 Reparación de persianas", d:"Reemplazo de hojas de persiana del sistema quemador (acero carbono 1/16\").",
+ c:["Insumos, materiales y mano de obra técnica"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-24", s:5, i:"furnace", t:"5.24 Cambiar soporte de tubos", d:"Retiro del soporte antiguo e instalación del nuevo según planos.",
+ c:["Retiro y montaje soldado o apernado"], e:["Soportes nuevos"], p:"A confirmar en FOE."},
+{id:"5-25", s:5, i:"furnace", t:"5.25 Abrir y cerrar horno, incluye limpieza de piso", d:"Apertura de todas las puertas del horno, retiro/reinstalación de ladrillos aislantes y limpieza de piso.",
+ c:["Manejo cuidadoso de ladrillos aislantes"], e:["—"], p:"A confirmar en FOE."},
+{id:"5-26", s:5, i:"filter", t:"5.26 Cambios de mangas en filtros (Baghouse)", d:"Apertura de cámaras del Baghouse de la cogeneradora para identificar y cambiar mangas rotas.",
+ c:["Herramientas, recursos técnicos y humanos"], e:["Mangas y canastillos"], p:"A confirmar en FOE."},
+
+// ---------------- 6. AEROENFRIADORES ----------------
+{id:"6-1", s:6, i:"fan", t:"6.1 Reemplazo de tapones defectuosos", d:"Retiro de tapones con filtración y reemplazo junto a golillas nuevas.",
+ c:["Procedimiento técnico de instalación"], e:["Golillas nuevas"], p:"A confirmar en FOE."},
+{id:"6-2", s:6, i:"fan", t:"6.2 Retiro y limpieza de tapones y caras de asiento (lapeado)", d:"Limpieza de tapones no reemplazados y lapeado de la cara de asentamiento.",
+ c:["Procedimiento técnico de lapeado"], e:["—"], p:"A confirmar en FOE."},
+{id:"6-3", s:6, i:"hose", t:"6.3 Lavado interior de tubos de aeroenfriadores", d:"Lavado a alta presión por el interior, con carpas y mangas hacia alcantarilla de aguas aceitosas.",
+ c:["Bomba de alta presión, carpas y mangas"], e:["—"], p:"A confirmar en FOE."},
+{id:"6-4", s:6, i:"fan", t:"6.4 Limpieza exterior de aeroenfriadores", d:"Lavado a media presión del banco de tubos aleteados, cuidando no dañar las aletas.",
+ c:["Andamios (ítem aparte), lavado a media presión"], e:["—"], p:"Andamios se cobran por su ítem correspondiente (3.6)."},
+
+// ---------------- 7. INTERCAMBIADORES ----------------
+{id:"7-1", s:7, i:"exchanger", t:"7.1 Retiro y reposición de cabezales", d:"Aflojar pernos, estrobar y retirar bonetes y cabezal flotante; normalización inversa.",
+ c:["Apoyo a maniobras de ERBB, torque controlado"], e:["Grúa y maniobras (responsabilidad ERBB)"], p:"A confirmar en FOE."},
+{id:"7-2", s:7, i:"exchanger", t:"7.2 Retiro/montaje de haz y limpieza de carcasa", d:"Apoyo a extracción/montaje del haz tubular y limpieza mecánica de carcasa y cabezales.",
+ c:["Adecuación de andamios, limpieza mecánica"], e:["Equipo extractor y servicio de maniobra"], p:"A confirmar en FOE."},
+{id:"7-3", s:7, i:"ndt", t:"7.3 Prueba de carcasa con anillos", d:"Instalar anillo de prueba y O-ring en cabezal flotante, presurizar y evaluar.",
+ c:["Instalación de anillos, apriete de pernos"], e:["—"], p:"Presión estable ~2 horas."},
+{id:"7-4", s:7, i:"ndt", t:"7.4 Prueba de tubos", d:"Instalar empaquetadura y cabezal fijo, llenar por el lado tubos y presurizar.",
+ c:["Torque controlado en pernos"], e:["—"], p:"Presión estable ~2 horas."},
+{id:"7-5", s:7, i:"ndt", t:"7.5 Prueba de carcasa/armado final", d:"Instalar empaquetadura y cabezal fijo, llenar por el lado carcasa y presurizar.",
+ c:["Torque controlado en pernos"], e:["—"], p:"Presión estable ~2 horas."},
+{id:"7-6", s:7, i:"clean", t:"7.6 Limpieza (lavado) exterior de tubos", d:"Lavado exterior de tubos con bomba de alta presión, eventual limpieza mecánica.",
+ c:["Bomba de alta presión"], e:["—"], p:"A confirmar en FOE."},
+{id:"7-7", s:7, i:"clean", t:"7.7 Limpieza (lavado) interior de tubos", d:"Remoción de incrustaciones interiores con flexible/lanza a alta presión; encarpado de haces.",
+ c:["Bomba de alta presión, encarpado con andamios"], e:["—"], p:"Cobro equivalente a 25 m³ de andamios para el encarpado."},
+{id:"7-8", s:7, i:"exchanger", t:"7.8 Mantención de intercambiador de calor de placas", d:"Desmontaje/desarme, lavado de placas y pruebas hidrostáticas de recepción.",
+ c:["Montaje cuidadoso de empaquetaduras entre placas"], e:["—"], p:"A confirmar en FOE."},
+{id:"7-9", s:7, i:"exchanger", t:"7.9 Mantención enfriador de auto gland oil", d:"Independización, desarme, limpieza con agua/vapor y prueba hidrostática.",
+ c:["Desarme, limpieza, prueba y normalizado"], e:["—"], p:"A confirmar en FOE."},
+{id:"7-10", s:7, i:"ndt", t:"7.10 Prueba neumática de tubo", d:"Prueba tubo a tubo con aire para detectar posibles roturas.",
+ c:["Máquina de testeo neumático"], e:["—"], p:"A confirmar en FOE."},
+{id:"7-11", s:7, i:"tool", t:"7.11 Reexpandir tubo intercambiador", d:"Re-expansión mecánica del tubo contra la placa por filtración detectada en prueba.",
+ c:["Herramienta neumática con control de expansión"], e:["—"], p:"Herramienta debe estar disponible permanentemente en ERBB."},
+{id:"7-12", s:7, i:"weld", t:"7.12 Soldadura de sello tubo-placa", d:"Cordón de sello TIG entre tubo y placa cuando el reexpandido no basta.",
+ c:["Soldadura TIG, control con tintas penetrantes"], e:["—"], p:"Control con tintas es costo del contratista."},
+{id:"7-13", s:7, i:"pipe", t:"7.13 Taponear tubo", d:"Instalación de tapón cónico en cada extremo de un tubo roto.",
+ c:["Stock mínimo de tapones por material y diámetro"], e:["Muestras de referencia de material"], p:"A confirmar en FOE."},
+{id:"7-14", s:7, i:"clean", t:"7.14 Limpieza interior de tubo por bala de goma", d:"Limpieza de condensadores con balas de goma impulsadas a presión (típico cogeneración).",
+ c:["Personal calificado, apertura del equipo"], e:["Balas de goma y pistola de impulso"], p:"A confirmar en FOE."},
+{id:"7-15", s:7, i:"exchanger", t:"7.15 Cambio de tubo", d:"Corte, retiro e instalación de tubos nuevos en el haz, con expansión en placa.",
+ c:["Corte, instalación y expansión de tubos nuevos"], e:["—"], p:"Retiro/montaje de haz (7.2) y reexpandido (7.11) se pagan aparte; este ítem solo cubre el cambio en sí."},
+
+// ---------------- 8. TORRES ----------------
+{id:"8-1", s:8, i:"tower", t:"8.1 Apertura y cierre de manways", d:"Apertura de manways con condiciones de acceso seguras; cierre validado por inspección.",
+ c:["Apertura y cierre con torque"], e:["Validación en terreno de ambas inspecciones"], p:"A confirmar en FOE."},
+{id:"8-2", s:8, i:"tower", t:"8.2 Cambio de empaques estructurados (Gempak/Flexipak)", d:"Retiro, limpieza e instalación de un empaque estructurado nuevo, respetando configuración de fábrica.",
+ c:["Izaje con canastillo (memoria de cálculo)","Reporte de orientaciones validado por ERBB"], e:["—"], p:"A confirmar en FOE."},
+{id:"8-3", s:8, i:"tower", t:"8.3 Limpieza de bandejas de torres", d:"Retiro de sólidos como coque desde el interior, con métodos manuales o mecánicos.",
+ c:["Rompe-pavimentos o martinetes"], e:["—"], p:"A confirmar en FOE."},
+{id:"8-4", s:8, i:"tower", t:"8.4 Reposición de clamps", d:"Reposición de clamps de bandeja según diseño, tras la inspección.",
+ c:["Instalación según diseño"], e:["Clamps de reposición"], p:"A confirmar en FOE."},
+{id:"8-5", s:8, i:"tower", t:"8.5 Reposición de pernos y golillas", d:"Reposición de pernos y golillas de bandeja según diseño, tras la inspección.",
+ c:["Instalación según diseño"], e:["Pernos y golillas de reposición"], p:"A confirmar en FOE."},
+{id:"8-6", s:8, i:"tower", t:"8.6 Reposición de válvulas de bandeja (ballast)", d:"Reposición de válvulas ballast según diseño, tras la inspección de bandejas.",
+ c:["Instalación según diseño"], e:["Válvulas ballast de reposición"], p:"A confirmar en FOE."},
+{id:"8-7", s:8, i:"tower", t:"8.7 Retiro y reposición de empaque estructurado", d:"Igual al 8.2 pero reutilizando el mismo empaque, previa limpieza y ordenamiento.",
+ c:["Limpieza y reordenamiento del empaque original"], e:["—"], p:"A confirmar en FOE."},
+
+// ---------------- 9. CATALIZADORES, SALES Y OTROS ----------------
+{id:"9-1", s:9, i:"catalyst", t:"9.1 Descarga y carga de elementos filtrantes", d:"Retiro de material filtrante (arcilla, carbón, alúmina) y carga de material nuevo por manhole superior.",
+ c:["Retiro manual si el material está aglutinado","Carga según diagrama/alturas de ERBB"], e:["Diagrama de carga"], p:"A confirmar en FOE."},
+{id:"9-2", s:9, i:"catalyst", t:"9.2 Carga de catalizador F-100", d:"Succión de catalizador desde contenedor lateral hacia el silo F-100.",
+ c:["Mínimo 3 personas, traje de papel desechable"], e:["Instalación del contenedor en planta"], p:"Faena de 2 a 3 días en promedio."},
+{id:"9-3", s:9, i:"catalyst", t:"9.3 Trasvasije de catalizador entre contenedores", d:"Descarga desde F-100 hacia contenedor modificado de ERBB mediante flexibles.",
+ c:["Operación de flexibles de trasvasije"], e:["Contenedor modificado ERBB"], p:"Se da por terminado cuando el contenedor ERBB queda lleno."},
+{id:"9-4", s:9, i:"catalyst", t:"9.4 Coalescedores de sal (G-3/G-4, G-403/404, G-1385)", d:"Bloqueo, apertura de manhole de carga, lavado de malla fina y recarga con sal.",
+ c:["Grúa horquilla, ASR previo","Devolución de sacos vacíos a bodega"], e:["—"], p:"Faena de 1,5 a 2 días aproximadamente."},
+{id:"9-5", s:9, i:"catalyst", t:"9.5 Cambio de frazadas coalescedor Jet Fuel (G-3352)", d:"Cambio de frazadas de polipropileno según estado de saturación (hasta 28 unidades).",
+ c:["Retiro de anillos de suportación, lavado de frazadas usadas"], e:["—"], p:"Cantidad variable según saturación real."},
+{id:"9-6", s:9, i:"filter", t:"9.6 Limpieza de filtros G-1110/1111/1112", d:"Retiro de 9 piezas cerámicas por filtro, lavado y soplado en taller, y normalización.",
+ c:["Lavado y soplado en taller propio"], e:["—"], p:"Frecuencia mensual, considerando los tres filtros."},
+];
+
+/* =========================================================
+   EXTRAS: interpretación práctica + referencias cruzadas
+   (se fusionan con ITEMS por id, sin tocar el dataset base)
+========================================================= */
+const EXTRAS = {
+"0-1":{n:"Es un pago único al inicio del contrato, distinto del costo fijo mensual — no debe confundirse con el ítem 0-2.", rel:["0-2"]},
+"0-2":{n:"No aplica sobretiempo para estos cargos: administrador, jefe de calidad y prevención se cotizan como un costo mensual cerrado.", rel:["0-1","0-3"]},
+"0-3":{n:"Requiere dotación exclusiva y permanente, distinta del resto del contrato — si no se cumple el 100% por causa del contratista, se paga solo lo ejecutado.", rel:["0-2"]},
+
+"1-1":{n:"El bloqueo (paletas) y la reposición de identificación de la trampa se pagan aparte, no están incluidos en este precio.", rel:["1-4","1-22a"]},
+"1-2a":{n:"Se paga por el tramo completo, nunca por conexión parcial — la diferencia clave con 1.2.2 es que aquí la manguera se monta desde cero.", rel:["1-2b"]},
+"1-2b":{n:"Aplica solo cuando la manguera ya está tendida en terreno; es una partida menor comparada con el montaje completo del 1.2.1.", rel:["1-2a"]},
+"1-3a":{n:"Es la versión simple de la limpieza de filtros; no incluye independizar el filtro (eso corresponde al ítem 1.4).", rel:["1-3b","1-4","2-13"]},
+"1-3b":{n:"A diferencia del filtro de bomba, aquí el bloqueo con paletas, el cambio de empaquetaduras y el torque controlado ya están integrados en un solo ítem.", rel:["1-3a","1-4","1-9"]},
+"1-4":{n:"Es el ítem base de bloqueo que se menciona como 'aparte' en varias otras partidas (1.1, 1.3, 1.18, 5.14) — conviene tenerlo presente al presupuestar.", rel:["1-1","1-3b","1-18","5-14"]},
+"1-5":{n:"Misma lógica de 'media tarea, medio precio' que se repite en paletas, uniones Parker y planchas de zinc a lo largo de todo el documento.", rel:["1-4","1-14a","3-2h"]},
+"1-6a":{n:"Es la 'receta base' del piping roscado: el mismo patrón (fabricar-montar-desmontar) se repite en PVC (1.7), FRP (1.8) y soldado (2.1.1).", rel:["1-6b","1-6c","1-7","1-8","2-1a"]},
+"1-6b":{n:"Comparte la regla del 50% sobre 20 ml con el 1.6.1 — son las dos caras de un mismo circuito (montar vs. desmontar).", rel:["1-6a"]},
+"1-6c":{n:"Si además hay que desarmar o montar el circuito completo, eso se cobra por separado usando el 1.6.1 o 1.6.2.", rel:["1-6a","1-6b"]},
+"1-7":{n:"A diferencia del piping roscado (1.6), aquí las pruebas hidrostáticas si aplican van incluidas en el mismo precio.", rel:["1-6a","1-8"]},
+"1-8":{n:"Mismo esquema que el PVC (1.7): el material lo entrega ERBB, el contratista solo fabrica, monta y prueba.", rel:["1-7","1-6a"]},
+"1-9":{n:"Es la 'receta base' de uniones enflanchadas: limpieza de caras, lubricación de prisioneros y torque controlado — se repite en 1.10, 1.11 y 1.18.", rel:["1-10","1-11","1-12","1-18"]},
+"1-10":{n:"A diferencia del 1.9 (que solo conecta/desconecta), aquí se cambia la válvula misma, incluyendo el transporte de la pieza nueva y antigua.", rel:["1-9","4-1"]},
+"1-11":{n:"Aplica la misma 'receta' de uniones enflanchadas del 1.9, pero enfocada en dar acceso interno a equipos de proceso.", rel:["1-9","1-12"]},
+"1-12":{n:"Es una intervención correctiva en caliente, distinta de una mantención programada — por eso exige norma ASME PCC1 y no se paga si la falla es responsabilidad del contratista.", rel:["1-9","1-11"]},
+"1-13":{n:"Es instalar la línea de cobre completa; las intervenciones puntuales sobre sus uniones van por el ítem 1.14.", rel:["1-14a","1-14b"]},
+"1-14a":{n:"El retiro de aislaciones nunca está incluido en este tipo de ítems — es un patrón que se repite en casi todo el documento.", rel:["1-13","1-14b"]},
+"1-14b":{n:"Es la intervención más simple del steam tracer: no cambia el conector, solo lo maniobra.", rel:["1-14a"]},
+"1-15":{n:"Esta partida es solo instalación; la fabricación de la abrazadera se paga con el ítem 2.7 (apernada) o 2.6 (soldada).", rel:["2-6","2-7"]},
+"1-16a":{n:"Es el primer nivel de intervención en la progresión del demister: limpiar → reparar malla → fabricar nuevo.", rel:["1-16b","1-16c"]},
+"1-16b":{n:"Si además el canastillo está dañado, su reparación queda incluida en este mismo precio, sin cobro adicional.", rel:["1-16a","1-16c"]},
+"1-16c":{n:"Es el nivel más completo de la progresión — se usa cuando ni la limpieza ni el cambio de malla bastan.", rel:["1-16a","1-16b"]},
+"1-17":{n:"Este trabajo suele ir de la mano con la Sección 1.21 (servicio de apoyo), ya que es una tarea operativa puntual.", rel:["1-21a"]},
+"1-18":{n:"El contratista no repara la válvula — solo hace el retiro y montaje; la mantención interna la hace ERBB en su propio taller.", rel:["1-4","1-21g","4-1"]},
+"1-19":{n:"Es de los pocos trabajos que se hace con la línea en servicio (sin detener el proceso) — de ahí la exigencia de operador certificado.", rel:["1-20"]},
+"1-20":{n:"Se paga por prueba realizada, no por longitud del circuito — el mismo criterio se repite en la prueba de tubos de hornos (5.21).", rel:["5-21","2-1a"]},
+"1-21a":{n:"Cubre trabajo no tarifado por otro ítem del FOE — funciona como mano de obra de respaldo para imprevistos operativos.", rel:["1-21b","1-21d"]},
+"1-21b":{n:"Incluye conocimientos de andamios certificados, por lo que suele complementarse con el ítem 3.6.1.", rel:["3-11a"]},
+"1-21c":{n:"Solo se activa como refuerzo de una pareja de maestros ya asignada, no opera de forma independiente.", rel:["1-21a","1-21b"]},
+"1-21d":{n:"Es la figura de coordinación que agrupa a las cuadrillas de apoyo, mecánicas o civiles.", rel:["1-21a","1-21b"]},
+"1-21e":{n:"Se diferencia del soldador alloy (1.21.6) solo por el tipo de material — la calificación exigida es la misma en toda posición.", rel:["1-21f","1-21a"]},
+"1-21f":{n:"Se solicita cuando el trabajo involucra aleaciones especiales, como las uniones alloy del ítem 2.4 o los coils de horno.", rel:["1-21e","2-4","5-5"]},
+"1-21g":{n:"No es un cargo permanente en obra — se activa y se paga solo cuando ERBB determina que se necesita, típicamente en espacios confinados.", rel:["1-18","1-11"]},
+"1-22a":{n:"Es una actividad muy recurrente y programada (cada 30 días), a diferencia de la mayoría de los ítems que son a demanda.", rel:["1-1"]},
+"1-22b":{n:"La parte eléctrica la hace ERBB; el contratista solo hace la parte mecánica/soldada — un reparto de responsabilidades poco común en el documento.", rel:["2-15"]},
+"1-22c":{n:"Es solo un ajuste rápido; si el spring hanger necesita más que eso, corresponde usar el ítem 1.22.4.", rel:["1-22d"]},
+"1-22d":{n:"Es la versión completa de mantención del spring hanger, con desarme, limpieza y repintado de marcas HOT/COLD.", rel:["1-22c"]},
+
+"2-1a":{n:"A diferencia del piping roscado (1.6), aquí todas las líneas soldadas nuevas pasan por prueba hidrostática, sin excepción para provisorias.", rel:["1-6a","1-20"]},
+"2-1b":{n:"Es la versión soldada del desmontaje que ya vimos en 1.6.2 para líneas roscadas.", rel:["1-6b","2-1a"]},
+"2-2":{n:"El RX de rutina va 'escondido' dentro del precio de fabricación (2.1); solo el RX adicional que pide ERBB tiene cobro propio.", rel:["2-1a","2-3"]},
+"2-3":{n:"A diferencia del RX rutinario, el PAUT sí tiene su propio ítem tarifado por diámetro en el FOE.", rel:["2-2"]},
+"2-4":{n:"Para uniones en alloy, el tratamiento térmico y los ensayos van incluidos en el mismo precio; en acero carbono/inoxidable se pagan aparte (ítem 2.15).", rel:["2-15","1-22b"]},
+"2-5":{n:"Es de los pocos ítems que se cobra por superficie (in²) en vez de metro lineal, porque el desgaste no tiene una longitud definida.", rel:["2-9","2-11"]},
+"2-6":{n:"Es la alternativa soldada a la abrazadera apernada (2.7) — la elección depende de si se puede soldar en ese punto (línea fuera de servicio o no).", rel:["2-7","1-15"]},
+"2-7":{n:"Se complementa siempre con el ítem 1.15: aquí se fabrica, allá se instala.", rel:["1-15","2-6"]},
+"2-8":{n:"Es un insumo para otros trabajos (parches, camisas, estructuras) más que un trabajo final en sí mismo.", rel:["2-9","2-18"]},
+"2-9":{n:"Aunque se cobra por m² igual que el FRP (2.10), la variable real que cambia el precio es el material: aquí importa el espesor en mm.", rel:["2-10","2-11"]},
+"2-10":{n:"Se cobra por m² pero según cantidad de mantas de FRP usadas, no por espesor como en el parche metálico (2.9).", rel:["2-9"]},
+"2-11":{n:"A diferencia del parche (2.9), aquí se retira la plancha dañada completa y se instala una nueva — es un reemplazo, no un refuerzo.", rel:["2-9","3-3a"]},
+"2-12a":{n:"Es la solución 'mecánica' para proteger una superficie interior: se instala una plancha física nueva.", rel:["2-12b"]},
+"2-12b":{n:"Es la solución 'metalúrgica' equivalente al lining: en vez de una plancha, se depositan capas de soldadura — útil en geometrías complejas.", rel:["2-12a","2-15"]},
+"2-13":{n:"Es la contraparte de fabricación del filtro, distinta de la limpieza (1.3) que ya vimos.", rel:["1-3a","1-3b"]},
+"2-14":{n:"Cualquier reparación de la estructura del equipo (fuera del serpentín) se paga por partida aparte.", rel:["7-9"]},
+"2-15":{n:"Debe ejecutarse antes de las radiografías finales, nunca después — el orden de la secuencia importa para la validez del ensayo.", rel:["2-4","2-16","2-17"]},
+"2-16":{n:"Es un problema operacional (descongelar producto), no de soldadura — no debe confundirse con el tratamiento térmico del 2.15.", rel:["2-17","2-15"]},
+"2-17":{n:"Misma lógica que el 2.16 pero para equipos completos en vez de tramos de línea.", rel:["2-16"]},
+"2-18":{n:"Es de los pocos ítems que se cobra por peso real pesado en romana, el mismo criterio que los pernos de anclaje (3.2.3.1).", rel:["3-7a","2-8"]},
+"2-19a":{n:"Es un servicio de ingeniería/inspección, no de fabricación — por eso no tiene una unidad de cobro típica como m² o ml.", rel:["2-19b"]},
+"2-19b":{n:"Complementa al levantamiento dimensional cuando se requiere mayor precisión geométrica.", rel:["2-19a"]},
+
+"3-1a":{n:"El material aislante lo entrega ERBB; el contratista aporta la chapa, tornillería y mano de obra de instalación.", rel:["3-1b","3-1c"]},
+"3-1b":{n:"Los encuentros a 90° (codos) quedan incluidos dentro del costo por metro lineal, no se cobran aparte.", rel:["3-1a","3-1c"]},
+"3-1c":{n:"Si se usan arpones como sujeción en superficies planas, su instalación se paga por el ítem 3.1.2.1.6 aparte.", rel:["3-2g","3-1a"]},
+"3-2a":{n:"El método (vaciado o proyectado) lo determina la inspección ERBB, no el contratista.", rel:["3-2c","3-2b"]},
+"3-2b":{n:"El recubrimiento de esta mampostería se paga usando el mismo ítem del concreto refractario (3.1.2.1.1), no tiene cobro propio.", rel:["3-2a","3-2d"]},
+"3-2c":{n:"A diferencia del concreto 'normal' (3.1.2.1.1), este se aplica a mano o con martillo neumático, sin necesidad de moldajes.", rel:["3-2a"]},
+"3-2d":{n:"Los difusores se reemplazan completos cuando su refractario está dañado — no se reparan parcialmente.", rel:["3-2b","5-20"]},
+"3-2e":{n:"Es la base obligatoria antes de aplicar el mortero ignífugo del 3.1.2.1.5.2 — no se puede omitir este paso.", rel:["3-2f"]},
+"3-2f":{n:"Si no se protegen bien los equipos cercanos y se dañan o ensucian, esos costos son responsabilidad del contratista.", rel:["3-2e","3-3b"]},
+"3-2g":{n:"Referencia de instalación: cuadrícula de 9\"x9\" en acero inox 304/310/316 — son las 'anclas' del refractario o aislación.", rel:["3-1c"]},
+"3-2h":{n:"Sigue el mismo patrón de '50% si solo una operación' que vimos en paletas y tapones.", rel:["1-4","1-5"]},
+"3-3a":{n:"Se cubica de forma teórica según planos, no se mide en terreno después de demolido.", rel:["3-3b","3-3c"]},
+"3-3b":{n:"Se usa típicamente antes de reemplazar el fireproofing existente (ítem 3.1.2.1.5).", rel:["3-2e","3-2f"]},
+"3-3c":{n:"El cuidado de no dañar el manto metálico es crítico: si se daña, la reparación corre por cuenta del contratista.", rel:["3-2a"]},
+"3-4":{n:"Se usa para muestras de laboratorio o para retirar pastelones de puentes con grúa posteriormente.", rel:["4-1"]},
+"3-5":{n:"En el FOE se cotizan dos modalidades separadas (manual y con maquinaria); no incluye el relleno posterior.", rel:["3-6"]},
+"3-6":{n:"El volumen se calcula teóricamente sin esponjamiento — evita que se cobre de más por el material suelto excavado.", rel:["3-5"]},
+"3-7a":{n:"Se paga por kilogramo real, sin importar diámetro o largo del perno — mismo criterio que la fabricación de estructuras (2.18).", rel:["2-18"]},
+"3-7b":{n:"Suele usarse junto a la instalación de equipos nuevos, para nivelar su base sobre la fundación de hormigón.", rel:["3-7c"]},
+"3-7c":{n:"Todo hormigón con resistencia igual o superior a H-20 debe venir de planta certificada, salvo excepción indicada en el FOE.", rel:["3-7b"]},
+"3-8a":{n:"Puede requerir medición atmosférica permanente por el riesgo de gases en cámaras cercanas.", rel:["3-8b"]},
+"3-8b":{n:"Se paga por metro lineal de junta, independiente de cuánto haya costado picarla previamente.", rel:["3-8a"]},
+"3-9":{n:"La logística en tambores de 200 L con bolsa y rotulado es tan relevante como el harneo mismo.", rel:["3-10a"]},
+"3-10a":{n:"Se cobra por m² intervenido, independiente del grado de suciedad — mismo precio para un equipo muy o poco sucio.", rel:["3-10b","3-10c"]},
+"3-10b":{n:"Se usa cuando por tamaño o configuración no se puede ingresar al equipo, a diferencia del 3.5.1.", rel:["3-10a"]},
+"3-10c":{n:"Es la opción 'solo agua', sin detergentes ni químicos — la más simple de las variantes de limpieza.", rel:["3-10a","3-10d"]},
+"3-10d":{n:"Si no se puede usar herramienta neumática y hay que hacerlo a mano, se paga solo el 50% del valor.", rel:["3-10c"]},
+"3-10e":{n:"Se diferencia del 3.5.6 en que aquí no hay retiro de tierra, solo limpieza de superficie contaminada.", rel:["3-10f"]},
+"3-10f":{n:"El material contaminado siempre se traslada al AMRS en tambores sobre pallets, nunca queda en el lugar.", rel:["3-10e"]},
+"3-10g":{n:"El pago es por circuito (grupo de hasta 6 líneas), no por línea individual — un criterio poco intuitivo pero explícito en el documento.", rel:["3-10f"]},
+"3-10h":{n:"Se usa típicamente después de retirar un haz tubular, como paso previo a inspeccionarlo.", rel:["7-2","7-7"]},
+"3-10i":{n:"Incluye armar los distribuidores fuera del equipo para probarlos por separado si es necesario.", rel:["3-10a"]},
+"3-11a":{n:"Se paga por volumen (m³) = superficie de trabajo × altura — es de los pocos ítems que se cobra en tres dimensiones.", rel:["1-21b","6-4","7-7"]},
+"3-11b":{n:"Responde a un riesgo específico: cenizas del hogar de la cogeneradora que pueden desprenderse sobre el personal.", rel:["3-11a"]},
+"3-12a":{n:"Todo trabajo transportable debe granallarse fuera de la refinería, probablemente por seguridad y contaminación.", rel:["3-12b"]},
+"3-12b":{n:"Se aplica inmediatamente después de la limpieza de superficie, antes de cualquier esmalte de terminación.", rel:["3-12a","3-12c"]},
+"3-12c":{n:"Si el anticorrosivo original está en buen estado, no hace falta repetir el proceso completo — solo preparar y aplicar el esmalte.", rel:["3-12b","3-12d"]},
+"3-12d":{n:"Es una alternativa al esmalte comaroma, misma exigencia de espesor y tiempo de espera.", rel:["3-12c","3-12e"]},
+"3-12e":{n:"Tercera alternativa de esmalte de terminación, intercambiable según especificación del proyecto.", rel:["3-12c","3-12d"]},
+"3-13":{n:"Se usa principalmente en circuitos enterrados, como alternativa más duradera a la pintura convencional.", rel:["3-12a"]},
+
+"4-1":{n:"El concepto de 'hora máquina de trabajo efectivo' excluye traslados y tiempos muertos — clave para no sobre-cobrar. El camión pluma permanente ya está prorrateado en otros ítems.", rel:["1-10","1-18","2-6"]},
+
+"5-1":{n:"Incluye subir y bajar en un solo ítem, junto con el reemplazo de sellos si es necesario.", rel:["5-14"]},
+"5-2":{n:"La boquilla la suministra ERBB; el contratista solo instala según plano.", rel:["5-3","5-4","5-20"]},
+"5-3":{n:"Es análogo al cambio de boquilla, pero para el tramo flexible final del quemador.", rel:["5-2","5-4"]},
+"5-4":{n:"A diferencia de boquilla y flexible, el spud debe ser fabricado por el contratista, no viene listo.", rel:["5-2","5-3"]},
+"5-5":{n:"Forma parte de la familia de 'cambios de piezas en coils' (5.5 a 5.11), todos con la misma exigencia de materiales grupo P y tratamientos térmicos.", rel:["5-6","5-7","5-21"]},
+"5-6":{n:"Junto al 5.5, son los únicos de la familia de coils que distinguen explícitamente zona de hogar/precalentador.", rel:["5-5","5-24"]},
+"5-7":{n:"Aplica en cualquier zona del coil (radiación o convección), a diferencia de 5.5/5.6 que son específicos de hogar/precalentador.", rel:["5-8","5-9"]},
+"5-8":{n:"Comparte procedimiento y materiales con el resto de cambios de piezas en coils.", rel:["5-7","5-9"]},
+"5-9":{n:"Es de los cambios de coil más exigentes en tratamiento térmico si el material es alloy.", rel:["5-8","5-10","2-15"]},
+"5-10":{n:"Horquillas y bastones son piezas de soporte dentro del coil, con el mismo tratamiento que niples y tubos.", rel:["5-9","5-11"]},
+"5-11":{n:"Se diferencia del resto solo por su diámetro mayor (1½\" o 2\"), no por el procedimiento de cambio.", rel:["5-10"]},
+"5-12":{n:"Incluye los traslados hacia y desde el taller de la División Mecánica como parte del mismo ítem.", rel:["5-15"]},
+"5-13":{n:"Solo cubre la fabricación de la pieza; la mantención/regulación del damper instalado va por el ítem 5.19.", rel:["5-19"]},
+"5-14":{n:"Es la aplicación del concepto de bloqueo con paletas (1.4) enfocado específicamente en dejar un horno completo fuera de servicio.", rel:["1-4","5-1","5-25"]},
+"5-15":{n:"Requiere proteger los muros laterales del chorro de agua o arena, e instalar receptáculo para dirigir el agua fuera del horno.", rel:["5-18","5-12"]},
+"5-16":{n:"Incluye instalación de tablones para dar acceso de trabajo dentro del ducto.", rel:["5-17"]},
+"5-17":{n:"El retiro debe hacerse en sentido opuesto entre cestos para no descompensar el ventilador — un detalle técnico crítico.", rel:["5-16"]},
+"5-18":{n:"Se enfoca en la zona de radiación (llama directa), a diferencia del 5.15 que es zona de convección.", rel:["5-15"]},
+"5-19":{n:"Si el damper está muy dañado, el cambio completo se cubre con el mismo ítem — no hay uno aparte para reemplazo total.", rel:["5-13"]},
+"5-20":{n:"Es un ítem 'todo incluido' para pilotos y quemadores — cubre revisión, limpieza, cambio de spuds y normalización en un solo precio.", rel:["5-2","5-3","5-4","3-2d"]},
+"5-21":{n:"Si se detecta filtración por el cordón de soldadura de un cambio hecho por el contratista, la reparación corre por su cuenta.", rel:["5-5","1-20"]},
+"5-22":{n:"Es una reparación en taller, no en terreno — se traslada la puerta completa.", rel:["5-25"]},
+"5-23":{n:"El contratista aporta todos los recursos, sin suministro de ERBB — distinto a la mayoría de ítems de esta sección.", rel:["5-20"]},
+"5-24":{n:"Puede ir soldado o apernado según el diseño original del soporte.", rel:["5-6","5-9"]},
+"5-25":{n:"Los ladrillos aislantes retirados deben quedar ordenados en las plataformas para poder reinstalarlos correctamente.", rel:["5-14","3-2d"]},
+"5-26":{n:"Es específico del Baghouse de la cogeneradora, no de los hornos de proceso convencionales.", rel:["3-11b"]},
+
+"6-1":{n:"Requiere que el contratista presente un procedimiento técnico específico antes de adjudicar — ERBB exige verlo primero.", rel:["6-2"]},
+"6-2":{n:"El lapeado deja la cara de asiento perfectamente plana para asegurar el sello del tapón.", rel:["6-1"]},
+"6-3":{n:"Se usa alta presión porque el tubo por dentro es más robusto que las aletas exteriores.", rel:["6-4"]},
+"6-4":{n:"Se usa media presión (no alta) para no dañar las aletas exteriores, que son delicadas — diferencia clave con el 6.3.", rel:["6-3","3-11a"]},
+
+"7-1":{n:"La grúa y las maniobras de este ítem son responsabilidad de ERBB, no del contratista.", rel:["7-2"]},
+"7-2":{n:"El equipo extractor de haz también corre por cuenta de ERBB; el contratista apoya con andamios y limpieza.", rel:["7-1","7-15","7-11"]},
+"7-3":{n:"Primera de tres pruebas secuenciales al reincorporar el haz tubular al equipo.", rel:["7-4","7-5"]},
+"7-4":{n:"Se ejecuta después de la prueba de carcasa con anillos (7.3).", rel:["7-3","7-5"]},
+"7-5":{n:"Es la prueba final antes de dejar el intercambiador operativo.", rel:["7-3","7-4"]},
+"7-6":{n:"Complementario al lavado interior (7.7); ambos pueden ejecutarse en la misma intervención.", rel:["7-7"]},
+"7-7":{n:"El encarpado con andamios se cobra de forma equivalente a 25 m³, un criterio fijo poco común en el documento.", rel:["7-6","3-11a"]},
+"7-8":{n:"Es un tipo de intercambiador distinto al de haz y carcasa — usa placas apiladas con empaquetaduras individuales.", rel:["7-1"]},
+"7-9":{n:"Cubre específicamente el enfriador del aceite de sello de bombas, no el intercambiador principal de proceso.", rel:["2-14"]},
+"7-10":{n:"Es una alternativa a la prueba hidrostática, usando aire en vez de agua — más rápida pero menos concluyente en algunos casos.", rel:["5-21","1-20"]},
+"7-11":{n:"La herramienta debe estar disponible permanentemente en ERBB durante todo el contrato, no solo cuando se necesita.", rel:["7-3","7-12"]},
+"7-12":{n:"Se usa solo cuando el reexpandido (7.11) no logra sellar la filtración detectada.", rel:["7-11","7-13"]},
+"7-13":{n:"Se usa cuando el tubo dañado no vale la pena repararlo — se 'abandona' sellando ambos extremos.", rel:["7-12","7-15"]},
+"7-14":{n:"Es específico para condensadores, principalmente en la planta de cogeneración.", rel:["7-7"]},
+"7-15":{n:"En la práctica se suman varios ítems: 7.2 (sacar/meter haz) + 7.15 (cambio del tubo) + 7.11 (si hay que reexpandir).", rel:["7-2","7-11","7-13"]},
+
+"8-1":{n:"Requiere doble validación: inspectores de mantención y de operaciones ERBB deben aprobar el cierre.", rel:["8-2"]},
+"8-2":{n:"La configuración de fábrica del empaque es crítica — el orden de las capas debe respetarse y quedar validado por ERBB.", rel:["8-7"]},
+"8-3":{n:"Suele ejecutarse antes de la reposición de clamps, pernos o ballast (8.4-8.6), tras la inspección de las bandejas.", rel:["8-4","8-5","8-6"]},
+"8-4":{n:"Se ejecuta según lo que determine la inspección tras abrir y limpiar la torre.", rel:["8-3","8-5"]},
+"8-5":{n:"Complementa al 8.4 — ambos dependen del resultado de la inspección de bandejas.", rel:["8-3","8-4","8-6"]},
+"8-6":{n:"Las válvulas ballast regulan el paso de vapor por la bandeja; su reposición completa el set junto a clamps y pernos.", rel:["8-4","8-5"]},
+"8-7":{n:"A diferencia del 8.2, aquí se reutiliza el mismo empaque en vez de instalar uno nuevo.", rel:["8-2"]},
+
+"9-1":{n:"El diagrama de carga o alturas lo entrega ERBB en terreno — no se carga a criterio del contratista.", rel:["9-2"]},
+"9-2":{n:"Es el primer paso de la cadena logística del catalizador: contenedor importado → F-100.", rel:["9-3"]},
+"9-3":{n:"Es el segundo paso de la cadena: F-100 → contenedor modificado de ERBB.", rel:["9-2"]},
+"9-4":{n:"El Análisis Sistemático de Riesgos (ASR) previo debe considerarse en el tiempo de valorización del contratista.", rel:["9-5"]},
+"9-5":{n:"La cantidad de frazadas a cambiar varía según saturación real — no siempre se cambian las 28 disponibles.", rel:["9-4"]},
+"9-6":{n:"Es una tarea de frecuencia fija (mensual) que considera los tres filtros en conjunto, no de forma independiente.", rel:["1-3a","1-3b"]},
+};
+
+// Fusionar EXTRAS dentro de ITEMS
+ITEMS.forEach(it=>{
+  const ex = EXTRAS[it.id];
+  if(ex){ it.n = ex.n; it.rel = ex.rel; }
+});
+
+/* =========================================================
+   GROUPS: contexto general compartido por una familia de
+   sub-ítems (lo que en el documento aparece como el párrafo
+   introductorio antes de listar 1.6.1, 1.6.2, 1.6.3, etc.)
+========================================================= */
+const GROUPS = {
+  g16:{
+    ptitle:"1.6 Líneas roscadas y sus componentes",
+    label:"Aplica a los 3 sub-ítems de 1.6 (Líneas roscadas y sus componentes)",
+    steps:[
+      "<b>Prefabricación</b> — retiro/transporte de materiales desde bodega ERBB, preparación de uniones roscadas, protección de extremos biselados, prefabricación de spools según normas API/ANSI/ASME/AWS, END aplicables, control y reporte diario de avance.",
+      "<b>Montaje</b> — instalación en terreno, uniones enflanchadas/roscadas, soportes, Tie-In, lavados, pruebas, secado, normalización, sin tensiones ni fatigas al montar.",
+      "<b>Tie-In</b> — empalme de líneas nuevas con existentes: paletas, tapones, medición de espesores, corte en frío.",
+      "<b>Pruebas</b> — todas las líneas nuevas van a prueba hidrostática, excepto las provisorias, que solo llevan prueba de servicio.",
+      "<b>Registros</b> — informe mensual con planos, END, pruebas, isométricos y certificado PMI."
+    ],
+    interp:"Es la 'receta base' del piping roscado: fabricar → montar → probar → normalizar → registrar. El mismo patrón general se repite luego en PVC (1.7), FRP (1.8) y piping soldado (2.1), solo cambia el material y algunos detalles normativos."
+  },
+  g21:{
+    ptitle:"1.21 Servicio de apoyo para trabajos en plantas",
+    label:"Aplica a los 7 sub-ítems de 1.21 (Servicio de apoyo para trabajos en plantas)",
+    steps:[
+      "<b>Qué es</b> — no es un trabajo específico, sino personal a disposición para tareas no tarifadas por otro ítem del FOE.",
+      "<b>Cuándo se usa</b> — paradas y partidas de planta, emergencias operativas, housekeeping, remoción de aislaciones en puestas en marcha.",
+      "<b>Cómo se arma</b> — un jefe de cuadrilla + una o más parejas de maestros, en turnos de 12 horas, cada uno con sus propias herramientas.",
+      "<b>Qué va incluido</b> — el experto en prevención de riesgos va incluido en el costo por hora; no se pagan sobrecostos adicionales."
+    ],
+    interp:"Funciona como una 'bolsa' de mano de obra de respaldo: si surge un trabajo que no calza con ninguna partida específica del FOE, se cubre con horas-hombre de este ítem en vez de crear una partida nueva cada vez."
+  },
+  g_soldadas:{
+    ptitle:"2.1 Líneas soldadas y sus componentes",
+    label:"Aplica a los 2 sub-ítems de 2.1 (Líneas soldadas y sus componentes)",
+    steps:[
+      "<b>Modificaciones de circuitos</b> — se paga solo por las uniones nuevas y los metros adicionales, sin cobrar maniobras ni traslados a taller.",
+      "<b>Soportes</b> — fabricación y montaje según plano, antes de poner en servicio la línea.",
+      "<b>END</b> — según el tipo de unión y los códigos vigentes.",
+      "<b>Pruebas hidrostáticas</b> — a diferencia del piping roscado, aquí TODAS las cañerías soldadas nuevas pasan por prueba hidrostática, sin excepción, según API 1110 / ASME B31.3 / ASME PCC2; las soldaduras deben estar libres de pintura y suciedad antes de probar.",
+      "<b>Normalización y entrega</b> — retirar bloqueos, empaquetaduras definitivas, reporte a inspección."
+    ],
+    interp:"La diferencia clave frente al piping roscado (1.6) es que aquí no hay excepción para líneas provisorias: toda soldadura nueva se prueba con presión antes de entrar en servicio, por la mayor exigencia estructural de la unión soldada."
+  },
+  g_aislacion:{
+    ptitle:"3.1.1 Instalación y retiro de aislación térmica",
+    label:"Aplica a los 3 sub-ítems de 3.1.1 (Instalación y retiro de aislación térmica)",
+    steps:[
+      "<b>Responsabilidad</b> — si el contratista daña la aislación al retirarla, debe reponerla por su cuenta.",
+      "<b>Quién aporta qué</b> — el material aislante (silicato de calcio, manta cerámica, lana mineral) lo entrega ERBB; la chapa metálica y fijaciones (tornillos, alambre, zunchos, silicona) son del contratista.",
+      "<b>Cobro en piping</b> — por metro lineal; los encuentros a 90°/codos van incluidos en el mismo precio, no se cobran aparte.",
+      "<b>Cobro en equipos</b> — por metro cuadrado, sea cual sea el material aislante usado."
+    ],
+    interp:"La variable que define la unidad de cobro no es el material sino la geometría de lo que se aísla: piping se mide en longitud (ml), equipos se miden en superficie (m²)."
+  },
+  g_refractario:{
+    ptitle:"3.1.2 Refractario, ladrillo, fireproofing y demolición",
+    label:"Aplica a los ítems de 3.1.2 (Concreto refractario, ladrillo, fireproofing y demolición)",
+    steps:[
+      "<b>Qué agrupa</b> — instalación de concreto refractario/plástico, mampostería de ladrillo, cambio de ladrillos de quemadores, fireproofing (malla + mortero), clips/arpones, planchas de zinc, demolición y perforaciones testiguera.",
+      "<b>Dónde se aplica</b> — hornos, calderas y equipos con revestimiento refractario o ignífugo.",
+      "<b>Regla transversal</b> — cuidar de no dañar el manto metálico durante instalación o demolición; si se daña, la reparación corre por cuenta del contratista."
+    ],
+    interp:"Es el bloque más variado de la Sección 3: agrupa materiales muy distintos (concreto, ladrillo, malla, zinc) bajo una misma lógica de 'proteger o revestir el interior de un equipo caliente', cada uno con su propia unidad de cobro (m³, por quemador, m², o por unidad)."
+  },
+  g_limpieza:{
+    ptitle:"3.5 Limpieza",
+    label:"Aplica a los 9 sub-ítems de 3.5 (Limpieza)",
+    steps:[
+      "<b>Ingreso a equipos</b> — si hay personal trabajando dentro de un equipo, debe haber observadores en el manhole y, si la configuración lo amerita, también rescatista.",
+      "<b>Lavado alcalino</b> — requiere EPP específico (ropa PVC, guantes, botas de agua), distinto del lavado a alta presión (agua a alto caudal, con o sin detergente).",
+      "<b>Agua de servicio</b> — si no hay red disponible, el contratista debe traer camión aljibe con agua incluida, cobrado por hora-máquina (HM), pero solo si ERBB no la suministra."
+    ],
+    interp:"Casi todas las variantes de limpieza comparten el mismo precio 'por m² intervenido, independiente del grado de suciedad' — el criterio evita discusiones subjetivas sobre cuánto costaba limpiar algo 'muy sucio' vs. 'poco sucio'."
+  },
+  g_pintura:{
+    ptitle:"3.7 Pintado de superficies",
+    label:"Aplica a los 5 sub-ítems de 3.7 (Pintado de superficies)",
+    steps:[
+      "<b>Qué cubre</b> — superficies no aisladas de equipos, ductos, cañerías, soportes, tanques y estructuras, nuevas o existentes.",
+      "<b>Qué incluye</b> — preparación de superficie, pintura base y de terminación. No incluye armado de andamios (se paga por el ítem 3.6).",
+      "<b>Espesor y control</b> — mínimo 4 mils (base 2 manos); ERBB puede auditar los espesores finales con medidor de película seca.",
+      "<b>Atajo permitido</b> — si el anticorrosivo original está en buen estado, solo se prepara la superficie y se aplica el esmalte de terminación, sin repetir todo el proceso."
+    ],
+    interp:"Los 5 sub-ítems son básicamente capas secuenciales de un mismo sistema (granallado → anticorrosivo → esmalte), no trabajos independientes — por eso comparten la misma unidad de cobro (m²) y el mismo estándar de espesor."
+  },
+  g_coils:{
+    ptitle:"Cambios de piezas en coils (5.5–5.11)",
+    label:"Aplica a los 7 cambios de piezas en coils (5.5 a 5.11)",
+    steps:[
+      "<b>Secuencia común</b> — corte y retiro de la pieza existente, instalación de la nueva, preparación de biseles, soldadura, END y tratamientos térmicos cuando corresponda.",
+      "<b>Logística</b> — traslado bodega ERBB → taller → horno, más las maniobras para posicionar la pieza dentro del horno.",
+      "<b>Materiales</b> — grupos P1, P5, P9, P11, P22 y P45 (aceros resistentes a alta temperatura).",
+      "<b>Aprobación</b> — el procedimiento debe ser presentado por el contratista y aprobado por inspección ERBB, sea en zona de radiación o de convección.",
+      "<b>Alloy</b> — si el material es alloy y requiere tratamiento térmico, se exige ensayo RX previo."
+    ],
+    interp:"Los 7 ítems (niples, tubo, codo, niples, tubos, horquillas/bastones, guías) son la misma 'operación de cirugía' sobre el serpentín del horno — lo único que cambia es qué pieza puntual se reemplaza y su diámetro."
+  },
+};
+
+const GROUP_MEMBERS = {
+  g16:["1-6a","1-6b","1-6c"],
+  g21:["1-21a","1-21b","1-21c","1-21d","1-21e","1-21f","1-21g"],
+  g_soldadas:["2-1a","2-1b"],
+  g_aislacion:["3-1a","3-1b","3-1c"],
+  g_refractario:["3-2a","3-2b","3-2c","3-2d","3-2e","3-2f","3-2g","3-2h","3-3a","3-3b","3-3c","3-4"],
+  g_limpieza:["3-10a","3-10b","3-10c","3-10d","3-10e","3-10f","3-10g","3-10h","3-10i"],
+  g_pintura:["3-12a","3-12b","3-12c","3-12d","3-12e"],
+  g_coils:["5-5","5-6","5-7","5-8","5-9","5-10","5-11"],
+};
+Object.entries(GROUP_MEMBERS).forEach(([gid, ids])=>{
+  ids.forEach(id=>{
+    const it = ITEMS.find(x=>x.id===id);
+    if(it) it.grp = gid;
+  });
+});
+
+/* =========================================================
+   RENDER
+========================================================= */
+let activeSection = 1;
+let searchTerm = "";
+let viewMode = "tree";
+
+const cardGrid = document.getElementById('cardGrid');
+const sectionList = document.getElementById('sectionList');
+const contentTitle = document.getElementById('contentTitle');
+const contentTally = document.getElementById('contentTally');
+const contentDesc = document.getElementById('contentDesc');
+const ringNum = document.getElementById('ringNum');
+const ringLbl = document.getElementById('ringLbl');
+
+document.getElementById('statTotal').textContent = ITEMS.length;
+
+const SECTION_DESCRIPTIONS = {
+  0:"Cargos base del contrato: instalación de faena, costo fijo mensual y mantención preventiva del TMSV.",
+  1:"El grupo más extenso: trampas de vapor, piping roscado y no metálico, válvulas, bloqueos, torque controlado y servicio de apoyo en terreno.",
+  2:"Fabricación e instalación de líneas soldadas, ensayos no destructivos, tratamientos térmicos y fabricación de estructuras.",
+  3:"Aislación y refractarios, movimiento de tierra, limpieza industrial, andamios y protección anticorrosiva.",
+  4:"Maquinaria pesada arrendada a solicitud de ERBB, cobrada por hora máquina de trabajo efectivo.",
+  5:"Mantención integral de hornos: quemadores, coils, ductos de gas, dampers y pruebas hidrostáticas.",
+  6:"Mantención de tapones, lapeado y lavado interior/exterior de tubos aleteados.",
+  7:"Retiro y montaje de haces, pruebas hidrostáticas/neumáticas, reexpandido, taponeo y cambio de tubos.",
+  8:"Manways, empaques estructurados y componentes internos de bandejas de torres de proceso.",
+  9:"Manejo de catalizadores, sal de coalescedores y elementos filtrantes de equipos específicos.",
+};
+
+function buildRing(){
+  const svg = document.getElementById('ringSvg');
+  const n = SECTIONS.length;
+  const cx=130, cy=130, r=104;
+  let html = "";
+  SECTIONS.forEach((sec,idx)=>{
+    const angle = (idx / n) * Math.PI*2 - Math.PI/2;
+    const x = cx + r*Math.cos(angle);
+    const y = cy + r*Math.sin(angle);
+    html += `<g class="ring-node" data-sec="${sec.id}" transform="translate(${x},${y})">
+      <circle r="15" fill="transparent"/>
+      <circle class="core" r="7" fill="${sec.color}"/>
+    </g>`;
+  });
+  // connecting ring path (subtle)
+  html = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3e7f0" stroke-width="1.5" stroke-dasharray="2 6"/>` + html;
+  svg.innerHTML = html;
+  svg.querySelectorAll('.ring-node').forEach(node=>{
+    node.addEventListener('click', ()=>{
+      activeSection = parseInt(node.getAttribute('data-sec'));
+      render();
+    });
+  });
+
+  // header brand dots (mini version of the logo ring)
+  const hg = document.getElementById('hg-dots');
+  let dotsHtml = "";
+  const total = 40;
+  for(let k=0;k<total;k++){
+    const a = (k/total)*Math.PI*2 - Math.PI/2;
+    const rr = 36;
+    const dx = 50 + rr*Math.cos(a);
+    const dy = 50 + rr*Math.sin(a);
+    const size = 2 + 2.4*Math.abs(Math.sin(a*0.5+1));
+    dotsHtml += `<circle cx="${dx}" cy="${dy}" r="${size.toFixed(1)}" fill="url(#hg)" opacity="${(0.5+0.5*Math.abs(Math.cos(a))).toFixed(2)}"/>`;
+  }
+  hg.innerHTML = dotsHtml;
+}
+
+function buildSectionList(){
+  sectionList.innerHTML = SECTIONS.map(sec=>{
+    const count = ITEMS.filter(it=>it.s===sec.id).length;
+    return `<button data-sec="${sec.id}" class="${sec.id===activeSection?'active':''}">
+      <span class="swatch" style="background:${sec.color}"></span>
+      ${sec.id}. ${sec.short}
+      <span class="count">${count}</span>
+    </button>`;
+  }).join('');
+  sectionList.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeSection = parseInt(btn.getAttribute('data-sec'));
+      searchTerm = "";
+      document.getElementById('searchInput').value = "";
+      render();
+    });
+  });
+}
+
+function updateRingActive(){
+  document.querySelectorAll('.ring-node').forEach(n=>{
+    n.classList.toggle('active', parseInt(n.getAttribute('data-sec'))===activeSection);
+  });
+  const sec = SECTIONS.find(s=>s.id===activeSection);
+  ringNum.textContent = String(activeSection).padStart(2,'0');
+  ringLbl.textContent = sec.short;
+}
+
+function renderCards(list){
+  if(list.length===0){
+    cardGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">No encontramos partidas que coincidan con tu búsqueda.</div>`;
+    return;
+  }
+  cardGrid.innerHTML = list.map(it=>{
+    const sec = SECTIONS.find(s=>s.id===it.s);
+    return `<button class="card" data-id="${it.id}">
+      <div class="card-top">
+        <div class="icon-box" style="color:${sec.color}"><svg><use href="#i-${it.i}"/></svg></div>
+        <span class="tag" style="background:${sec.color}">${sec.short}</span>
+      </div>
+      <h4>${it.t}</h4>
+      <p>${it.d}</p>
+      <div class="pago-chip"><svg><use href="#i-coin"/></svg>${it.p.split('.')[0]}.</div>
+    </button>`;
+  }).join('');
+  cardGrid.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', ()=> openDrawer(card.getAttribute('data-id')));
+  });
+}
+
+const treeView = document.getElementById('treeView');
+
+function renderTree(list, sec){
+  if(list.length===0){
+    treeView.innerHTML = `<div class="empty-state">No encontramos partidas que coincidan con tu búsqueda.</div>`;
+    return;
+  }
+  // Encabezado tipo nodo raíz del organigrama (la sección completa)
+  let html = `<div class="tree-section-hero" style="background:linear-gradient(135deg, ${sec.color}, ${shade(sec.color,-18)})">
+    <div class="num-badge">${String(sec.id).padStart(2,'0')}</div>
+    <div>
+      <div class="tsh-title">${sec.id}. ${sec.name}</div>
+      <div class="tsh-sub">${list.length} partida${list.length===1?'':'s'} — haz clic en un nodo para ver el detalle</div>
+    </div>
+  </div>`;
+
+  // Agrupar manteniendo el orden de aparición: los que tienen grp se agrupan bajo su nodo padre
+  const seenGroup = new Set();
+  const order = [];
+  const groupsChildren = {};
+  list.forEach(it=>{
+    if(it.grp){
+      if(!seenGroup.has(it.grp)){
+        seenGroup.add(it.grp);
+        order.push({type:'group', gid:it.grp});
+        groupsChildren[it.grp] = [];
+      }
+      groupsChildren[it.grp].push(it);
+    } else {
+      order.push({type:'item', id:it.id});
+    }
+  });
+
+  html += `<ul class="orgtree">`;
+  order.forEach(node=>{
+    if(node.type==='group'){
+      const g = GROUPS[node.gid];
+      const children = groupsChildren[node.gid];
+      html += `<li>
+        <div class="tree-node tree-group" data-gid="${node.gid}">
+          <span class="tree-toggle">▾</span>
+          <span class="tree-node-title">${g.ptitle || g.label}</span>
+          <span class="tree-count">${children.length} sub-ítems</span>
+        </div>
+        <div class="tree-group-body" data-parent-gid="${node.gid}">
+          <div class="tree-context">
+            <svg width="13" height="13"><use href="#i-doc"/></svg>
+            <div>
+              <ul class="group-steps">${g.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+              <div class="group-interp"><svg width="14" height="14"><use href="#i-ndt"/></svg><span>${g.interp}</span></div>
+            </div>
+          </div>
+          <ul class="tree-children">
+            ${children.map(ch=>{
+              const chSec = SECTIONS.find(s=>s.id===ch.s);
+              return `<li><div class="tree-node tree-leaf" data-id="${ch.id}" style="--accent:${chSec.color}">
+                <span class="tree-icon"><svg width="14" height="14"><use href="#i-${ch.i}"/></svg></span>
+                <span class="tree-node-title">${ch.t}</span>
+              </div></li>`;
+            }).join('')}
+          </ul>
+        </div>
+      </li>`;
+    } else {
+      const it = ITEMS.find(x=>x.id===node.id);
+      const itSec = SECTIONS.find(s=>s.id===it.s);
+      html += `<li><div class="tree-node tree-leaf" data-id="${it.id}" style="--accent:${itSec.color}">
+        <span class="tree-icon"><svg width="14" height="14"><use href="#i-${it.i}"/></svg></span>
+        <span class="tree-node-title">${it.t}</span>
+      </div></li>`;
+    }
+  });
+  html += `</ul>`;
+
+  treeView.innerHTML = html;
+
+  treeView.querySelectorAll('.tree-leaf').forEach(node=>{
+    node.addEventListener('click', ()=> openDrawer(node.getAttribute('data-id')));
+  });
+  treeView.querySelectorAll('.tree-group').forEach(node=>{
+    node.addEventListener('click', ()=>{
+      node.classList.toggle('collapsed');
+      const body = treeView.querySelector(`.tree-group-body[data-parent-gid="${node.getAttribute('data-gid')}"]`);
+      if(body) body.classList.toggle('collapsed');
+    });
+  });
+}
+
+function render(){
+  buildSectionList();
+  updateRingActive();
+  const sec = SECTIONS.find(s=>s.id===activeSection);
+  contentTitle.textContent = `${activeSection}. ${sec.name}`;
+  contentDesc.textContent = SECTION_DESCRIPTIONS[activeSection] || "";
+
+  let list = ITEMS.filter(it=>it.s===activeSection);
+  if(searchTerm.trim()!==""){
+    const q = searchTerm.toLowerCase();
+    list = ITEMS.filter(it =>
+      it.t.toLowerCase().includes(q) ||
+      it.d.toLowerCase().includes(q) ||
+      it.c.join(' ').toLowerCase().includes(q) ||
+      it.e.join(' ').toLowerCase().includes(q)
+    );
+    contentTitle.textContent = `Resultados para "${searchTerm}"`;
+    contentDesc.textContent = "Coincidencias en todas las secciones del Anexo 11.1.";
+  }
+  contentTally.textContent = `${list.length} partida${list.length===1?'':'s'}`;
+
+  if(viewMode === 'cards'){
+    cardGrid.style.display = '';
+    treeView.style.display = 'none';
+    renderCards(list);
+  } else {
+    cardGrid.style.display = 'none';
+    treeView.style.display = '';
+    renderTree(list, sec);
+  }
+}
+
+document.getElementById('viewToggle').querySelectorAll('.vt-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    viewMode = btn.getAttribute('data-view');
+    document.getElementById('viewToggle').querySelectorAll('.vt-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    render();
+  });
+});
+
+/* ---------- drawer ---------- */
+const scrim = document.getElementById('scrim');
+const drawer = document.getElementById('drawer');
+const drawerHero = document.getElementById('drawerHero');
+
+function openDrawer(id){
+  const it = ITEMS.find(x=>x.id===id);
+  const sec = SECTIONS.find(s=>s.id===it.s);
+  drawerHero.style.background = `linear-gradient(135deg, ${sec.color}, ${shade(sec.color,-18)})`;
+  document.getElementById('drawerIconUse').setAttribute('href', `#i-${it.i}`);
+  document.getElementById('drawerBreadcrumb').textContent = `${sec.id}. ${sec.name}`;
+  document.getElementById('drawerTitle').textContent = it.t;
+
+  const groupBox = document.getElementById('groupBox');
+  if(it.grp && GROUPS[it.grp]){
+    groupBox.style.display = '';
+    const g = GROUPS[it.grp];
+    document.getElementById('groupLabel').textContent = g.label;
+    document.getElementById('groupText').innerHTML = `
+      <ul class="group-steps">${g.steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="group-interp"><svg width="14" height="14"><use href="#i-ndt"/></svg><span>${g.interp}</span></div>
+    `;
+  } else {
+    groupBox.style.display = 'none';
+  }
+
+  document.getElementById('drawerDesc').textContent = it.d;
+  document.getElementById('drawerContractor').innerHTML = it.c.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('drawerErbb').innerHTML = it.e.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('drawerPago').textContent = it.p;
+
+  const interpBox = document.getElementById('interpBox');
+  if(it.n){
+    interpBox.style.display = '';
+    document.getElementById('interpText').textContent = it.n;
+  } else {
+    interpBox.style.display = 'none';
+  }
+
+  const relatedBox = document.getElementById('relatedBox');
+  if(it.rel && it.rel.length){
+    relatedBox.style.display = '';
+    document.getElementById('relatedChips').innerHTML = it.rel.map(rid=>{
+      const relItem = ITEMS.find(x=>x.id===rid);
+      if(!relItem) return '';
+      const relSec = SECTIONS.find(s=>s.id===relItem.s);
+      return `<button class="rel-chip" data-rel="${rid}"><span class="rel-dot" style="background:${relSec.color}"></span>${relItem.t}</button>`;
+    }).join('');
+    relatedBox.querySelectorAll('.rel-chip').forEach(chip=>{
+      chip.addEventListener('click', ()=> openDrawer(chip.getAttribute('data-rel')));
+    });
+  } else {
+    relatedBox.style.display = 'none';
+  }
+
+  scrim.classList.add('open');
+  drawer.classList.add('open');
+  document.body.style.overflow='hidden';
+  document.querySelector('.drawer-body').scrollTop = 0;
+}
+function closeDrawerFn(){
+  scrim.classList.remove('open');
+  drawer.classList.remove('open');
+  document.body.style.overflow='';
+}
+scrim.addEventListener('click', closeDrawerFn);
+document.getElementById('closeDrawer').addEventListener('click', closeDrawerFn);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawerFn(); });
+
+function shade(hex, percent){
+  const num = parseInt(hex.replace('#',''),16);
+  let r = (num>>16) + percent*2.55;
+  let g = ((num>>8)&0x00FF) + percent*2.55;
+  let b = (num&0x0000FF) + percent*2.55;
+  r = Math.min(255,Math.max(0,r)); g = Math.min(255,Math.max(0,g)); b = Math.min(255,Math.max(0,b));
+  return `#${(1<<24 | Math.round(r)<<16 | Math.round(g)<<8 | Math.round(b)).toString(16).slice(1)}`;
+}
+
+/* ---------- search ---------- */
+document.getElementById('searchInput').addEventListener('input', e=>{
+  searchTerm = e.target.value;
+  render();
+});
+
+buildRing();
+render();
+</script>
+</body>
+</html>
